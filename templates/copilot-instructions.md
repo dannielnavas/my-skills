@@ -18,6 +18,7 @@ Follow these workspace-wide engineering standards on every task. When working on
 - `/api-contract-design`
 - `/angular-signals-expert`
 - `/ui-accessibility-expert`
+- `/clean-code-solid-kiss`
 - `/testing-vitest-e2e`
 - `/security-owasp-audit`
 - `/git-pr-craftsman`

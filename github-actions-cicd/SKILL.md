@@ -21,7 +21,7 @@ Build deterministic, secure, and fast **GitHub Actions** pipelines that enforce 
 3. **Explicit `timeout-minutes`**: Set `timeout-minutes` on every job (e.g., `10`–`20`) so hung tests or network calls never burn 6 hours of runner quota.
 4. **No Script Injection from Untrusted Contexts**: Never interpolate `${{ github.event.pull_request.title }}`, branch names, or issue bodies directly inside `run:` shell commands—pass them via `env:` variables.
 5. **Deterministic Installs & Caching**: Always use frozen lockfile installs (`npm ci` / `pnpm install --frozen-lockfile`) with dependency caching (`actions/setup-node` cache). Never use `npm install` in CI.
-6. **Separated Fast Gates vs. Heavy E2E**: Run lint, typecheck, Vitest, and audit scripts in parallel on every PR; isolate Playwright/Cypress and Docker build/push jobs with artifact uploads on failure.
+6. **Separated Fast Gates, Dependency Audit & Heavy E2E**: Run lint, typecheck, Vitest, dependency vulnerability checks (`npm audit --audit-level=high` or package-manager equivalent), and audit scripts in parallel on every PR; isolate Playwright/Cypress and Docker build/push jobs with artifact uploads on failure.
 
 ---
 

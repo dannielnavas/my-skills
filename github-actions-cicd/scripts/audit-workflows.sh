@@ -13,6 +13,7 @@ fi
 
 ISSUES=0
 FILES_CHECKED=0
+HAS_DEP_AUDIT=0
 
 echo "Auditing GitHub Actions workflows in: $TARGET_DIR"
 echo "========================================="
@@ -40,12 +41,22 @@ while IFS= read -r wf; do
     echo "[FAIL] $wf: potential script injection from untrusted github.event expression"
     ISSUES=$((ISSUES + 1))
   fi
+
+  if grep -qE '\b(npm|pnpm|yarn)[[:space:]]+(npm[[:space:]]+)?audit\b' "$wf"; then
+    HAS_DEP_AUDIT=1
+  fi
 done < <(find "$TARGET_DIR" -type f \( -name '*.yml' -o -name '*.yaml' \) 2>/dev/null)
 
 if [[ "$FILES_CHECKED" -eq 0 ]]; then
   echo "[WARN] No workflow YAML files found in $TARGET_DIR"
 else
   echo "Checked $FILES_CHECKED workflow file(s)."
+  if [[ "$HAS_DEP_AUDIT" -eq 0 ]]; then
+    echo "[FAIL] $TARGET_DIR: no workflow runs dependency vulnerability scanning (npm/pnpm/yarn audit)"
+    ISSUES=$((ISSUES + 1))
+  else
+    echo "[PASS] Dependency vulnerability audit (npm/pnpm/yarn audit) configured in workflows"
+  fi
 fi
 
 echo "========================================="

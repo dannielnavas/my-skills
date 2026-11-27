@@ -24,6 +24,13 @@
 
 4. **Never Use `pull_request_target` with Untrusted Checkout**: Avoid checking out fork PR code under `pull_request_target`, as it runs with write tokens and access to secrets.
 
+5. **Dependency Vulnerability Gate (`npm audit`)**: Run a dedicated parallel job on every PR/push to `main` to block `high` and `critical` CVEs before merge:
+   ```yaml
+   - run: npm audit --audit-level=high
+   ```
+   - Use `--omit=dev` only if your policy scopes gating strictly to production runtime dependencies; otherwise audit the full dependency tree.
+   - Adapt the command to the repository's package manager (`pnpm audit --audit-level=high` or `yarn npm audit --severity high`).
+
 ---
 
 ## Speed & Cost Optimization

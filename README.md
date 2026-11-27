@@ -1,6 +1,6 @@
 # My Skills — Full-Stack Agent Skills Collection
 
-Colección de **Agent Skills** diseñadas para cubrir un flujo completo de desarrollo full-stack con **Angular (Signals)**, **NestJS**, **Vitest**, **Playwright / Cypress**, **GitHub Actions** y **Docker / Infraestructura**. Compatibles con **GitHub Copilot** (VS Code Agent Mode, Copilot CLI y GitHub.com), Antigravity, Claude Code, Cursor, Codex y cualquier agente que soporte el estándar abierto de Agent Skills.
+Colección de **Agent Skills** diseñadas para cubrir un flujo completo de desarrollo full-stack con **Angular (Signals)**, **NestJS**, **Vitest**, **Playwright / Cypress**, **GitHub Actions** y **Docker / Infraestructura**. Compatibles con **GitHub Copilot** (VS Code Agent Mode, Copilot CLI y GitHub.com), **OpenCode**, Antigravity, Claude Code, Cursor, Codex y cualquier agente que soporte el estándar abierto de Agent Skills.
 
 ---
 
@@ -17,7 +17,7 @@ flowchart LR
 
 ---
 
-## Catálogo de Skills (10)
+## Catálogo de Skills (11)
 
 | Fase | Skill | Descripción | Guía |
 | :--- | :--- | :--- | :--- |
@@ -26,8 +26,9 @@ flowchart LR
 | **2. Contratos API** | `api-contract-design` | Diseño REST/OpenAPI consistente entre NestJS y Angular: versionado, paginación estándar, idempotencia, unidades menores de moneda y generación de tipos. | [SKILL.md](./api-contract-design/SKILL.md) |
 | **3. Frontend** | `angular-signals-expert` | Angular 19/20+ con enfoque Signals-first, RxJS mínimo, Signal Stores nativos, Standalone + Zoneless y BEM SCSS estricto. | [SKILL.md](./angular-signals-expert/SKILL.md) |
 | **3. Accesibilidad** | `ui-accessibility-expert` | Accesibilidad WCAG 2.1 AA en Angular: HTML semántico, navegación por teclado, foco visible, ARIA y live regions para estados asíncronos. | [SKILL.md](./ui-accessibility-expert/SKILL.md) |
+| **3. Diseño & Refactor** | `clean-code-solid-kiss` | Principios SOLID, KISS, YAGNI, DRY (regla de tres), composición sobre herencia y baja complejidad aplicados a TypeScript (Angular y NestJS). | [SKILL.md](./clean-code-solid-kiss/SKILL.md) |
 | **4. Testing** | `testing-vitest-e2e` | Pruebas deterministas y anti-flaky: Vitest para unit/integración (Angular + NestJS) y Playwright/Cypress para E2E con selectores accesibles. | [SKILL.md](./testing-vitest-e2e/SKILL.md) |
-| **4. Seguridad** | `security-owasp-audit` | Hardening OWASP Top 10 para Angular y NestJS: RBAC/multi-tenant, Helmet, CORS estricto, cookies HttpOnly, sanitización y control de secretos. | [SKILL.md](./security-owasp-audit/SKILL.md) |
+| **4. Seguridad** | `security-owasp-audit` | Hardening OWASP Top 10 completo (A01–A10) para Angular y NestJS: RBAC/multi-tenant, Helmet, CORS, cookies HttpOnly, integridad, SSRF y secretos. | [SKILL.md](./security-owasp-audit/SKILL.md) |
 | **5. Git & PRs** | `git-pr-craftsman` | Conventional Commits, ramas limpias, PRs pequeños enfocados en vertical slices, auto-revisión y code review basado en riesgos. | [SKILL.md](./git-pr-craftsman/SKILL.md) |
 | **6. CI/CD** | `github-actions-cicd` | Pipelines en GitHub Actions seguros y rápidos: permisos mínimos, concurrencia, timeouts, caché, Vitest en paralelo y reportes Playwright/Cypress. | [SKILL.md](./github-actions-cicd/SKILL.md) |
 | **6. Infraestructura** | `docker-infra-expert` | Dockerfiles multi-stage non-root para NestJS y Angular (Nginx SPA hardened), `docker-compose` reproducible, healthchecks y configuración 12-Factor. | [SKILL.md](./docker-infra-expert/SKILL.md) |
@@ -79,7 +80,26 @@ Usa el instalador incluido en [`scripts/install-copilot.sh`](./scripts/install-c
 
 En **GitHub Copilot Chat (VS Code)** las skills se cargan automáticamente según tu prompt o puedes invocarlas directamente con slash command, por ejemplo: `/angular-signals-expert`, `/nestjs-clean-architecture`, `/testing-vitest-e2e`.
 
-### Opción 3: Instalación manual
+### Opción 3: Instalación para OpenCode (Script incluido)
+
+OpenCode descubre automáticamente Agent Skills en:
+- **Nivel usuario (global)**: `~/.config/opencode/skills/<skill>/SKILL.md` (también lee `~/.agents/skills/` y `~/.claude/skills/`)
+- **Nivel proyecto (equipo)**: `.opencode/skills/<skill>/SKILL.md` (también lee `.claude/skills/`)
+
+Usa el instalador incluido en [`scripts/install-opencode.sh`](./scripts/install-opencode.sh):
+
+```bash
+# Instalar todas las skills globalmente para OpenCode (~/.config/opencode/skills/)
+./scripts/install-opencode.sh --global
+
+# Instalar solo skills específicas (ej. proyecto solo Angular)
+./scripts/install-opencode.sh --global angular-signals-expert ui-accessibility-expert
+
+# Instalar en un proyecto específico (.opencode/skills/)
+./scripts/install-opencode.sh --project /ruta/a/tu-proyecto
+```
+
+### Opción 4: Instalación manual
 
 Clona el repositorio y copia las carpetas de las skills al directorio de tu agente:
 
@@ -90,6 +110,7 @@ git clone https://github.com/dannielnavas/my-skill.git
 | Agente / Herramienta | Ruta global (usuario) | Ruta por proyecto |
 | :--- | :--- | :--- |
 | **GitHub Copilot** | `~/.copilot/skills/` | `.github/skills/` |
+| **OpenCode** | `~/.config/opencode/skills/` | `.opencode/skills/` |
 | **Antigravity / Gemini** | `~/.gemini/config/skills/` | `.agents/skills/` |
 | **Claude Code** | `~/.claude/skills/` | `.claude/skills/` |
 | **Estándar Agent Skills** | `~/.agents/skills/` | `.agents/skills/` |
@@ -134,10 +155,11 @@ Cada skill incluye un script Bash ejecutable que retorna código `0` si todo pas
 | `api-contract-design` | `./api-contract-design/scripts/audit-api-contracts.sh <src>` | `@ApiTags`, rutas en kebab-case minúsculas y errores HTTP reales |
 | `angular-signals-expert` | `./angular-signals-expert/scripts/audit-angular-rules.sh <src>` | Decoradores/directivas legacy, `BehaviorSubject`, `.subscribe()`, `OnPush`, BEM |
 | `ui-accessibility-expert` | `./ui-accessibility-expert/scripts/audit-a11y.sh <src>` | `<div (click)>`, `<img>` sin `alt`, `tabindex` positivo, `outline: none` |
+| `clean-code-solid-kiss` | `./clean-code-solid-kiss/scripts/audit-clean-code.sh <src>` | `any` explícitos, `@ts-ignore`/`@ts-nocheck`, `catch {}` vacíos, imports profundos (`../../../../`) |
 | `testing-vitest-e2e` | `./testing-vitest-e2e/scripts/audit-test-quality.sh <tests>` | `.only`, `waitForTimeout`, `cy.wait(<ms>)`, XPath, `.skip` |
 | `security-owasp-audit` | `./security-owasp-audit/scripts/audit-security.sh <repo>` | Secretos hardcodeados, `bypassSecurityTrust*`, `eval`, SQL inseguro, CORS `*` |
 | `git-pr-craftsman` | `./git-pr-craftsman/scripts/audit-pr-readiness.sh main` | Árbol limpio, debug leftovers, tamaño del diff y Conventional Commits |
-| `github-actions-cicd` | `./github-actions-cicd/scripts/audit-workflows.sh .github/workflows` | `permissions:`, `timeout-minutes:`, `npm ci` y prevención de script injection |
+| `github-actions-cicd` | `./github-actions-cicd/scripts/audit-workflows.sh .github/workflows` | `permissions:`, `timeout-minutes:`, `npm ci`, `npm audit` y prevención de script injection |
 | `docker-infra-expert` | `./docker-infra-expert/scripts/audit-docker-infra.sh <repo>` | Tags `:latest`, usuario `USER` non-root, `HEALTHCHECK`, `.env` en imágenes |
 
 ---
@@ -155,12 +177,14 @@ my-skill/
 │   ├── copilot-instructions.md             # Plantilla de Copilot para proyectos Angular + NestJS
 │   └── feature-vertical-slice-template.md  # Plantilla reutilizable de feature por slices verticales
 ├── scripts/
-│   └── install-copilot.sh                  # Instalador de skills para GitHub Copilot (global o proyecto)
+│   ├── install-copilot.sh                  # Instalador de skills para GitHub Copilot (global o proyecto)
+│   └── install-opencode.sh                 # Instalador de skills para OpenCode (global o proyecto)
 ├── spec-driven-feature/                    # Fase 1: Especificación y vertical slices
 ├── nestjs-clean-architecture/    # Fase 2: Backend NestJS modular
 ├── api-contract-design/          # Fase 2: Contratos REST + OpenAPI
 ├── angular-signals-expert/       # Fase 3: Frontend Angular Signals + BEM
 ├── ui-accessibility-expert/      # Fase 3: Accesibilidad WCAG 2.1 AA
+├── clean-code-solid-kiss/        # Transversal: SOLID, KISS, YAGNI y DRY en TypeScript
 ├── testing-vitest-e2e/           # Fase 4: Vitest + Playwright / Cypress
 ├── security-owasp-audit/         # Fase 4: Seguridad OWASP Top 10
 ├── git-pr-craftsman/             # Fase 5: Conventional Commits y PRs

@@ -44,3 +44,15 @@ jobs:
       - run: npm run lint --workspace=web
       - run: npm run test:vitest --workspace=web
       - run: npm run build --workspace=web
+
+  dependency-audit:
+    name: Security (npm audit)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm audit --audit-level=high
