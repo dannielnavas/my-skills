@@ -1,6 +1,6 @@
 # My Skills — Full-Stack Agent Skills Collection
 
-Colección de **Agent Skills** diseñadas para cubrir un flujo completo de desarrollo full-stack con **Angular (Signals)**, **NestJS**, **Vitest**, **Playwright / Cypress**, **GitHub Actions** y **Docker / Infraestructura**. Compatibles con Antigravity, Claude Code, Cursor, Codex y cualquier agente que soporte el estándar abierto de Agent Skills.
+Colección de **Agent Skills** diseñadas para cubrir un flujo completo de desarrollo full-stack con **Angular (Signals)**, **NestJS**, **Vitest**, **Playwright / Cypress**, **GitHub Actions** y **Docker / Infraestructura**. Compatibles con **GitHub Copilot** (VS Code Agent Mode, Copilot CLI y GitHub.com), Antigravity, Claude Code, Cursor, Codex y cualquier agente que soporte el estándar abierto de Agent Skills.
 
 ---
 
@@ -58,7 +58,28 @@ Para actualizar las skills instaladas:
 npx skills update
 ```
 
-### Opción 2: Instalación manual
+### Opción 2: Instalación para GitHub Copilot (Script incluido)
+
+GitHub Copilot soporta **Agent Skills** de forma nativa en **VS Code (Agent Mode)**, **Copilot CLI** y **GitHub.com**:
+- **Nivel usuario (global)**: `~/.copilot/skills/<skill>/SKILL.md`
+- **Nivel proyecto (equipo)**: `.github/skills/<skill>/SKILL.md` + `.github/copilot-instructions.md`
+
+Usa el instalador incluido en [`scripts/install-copilot.sh`](./scripts/install-copilot.sh):
+
+```bash
+# Instalar todas las skills globalmente para GitHub Copilot (~/.copilot/skills/)
+./scripts/install-copilot.sh --global
+
+# Instalar solo skills específicas globalmente
+./scripts/install-copilot.sh --global angular-signals-expert nestjs-clean-architecture
+
+# Instalar en un proyecto específico (.github/skills/) e incluir .github/copilot-instructions.md
+./scripts/install-copilot.sh --project /ruta/a/tu-proyecto --with-instructions
+```
+
+En **GitHub Copilot Chat (VS Code)** las skills se cargan automáticamente según tu prompt o puedes invocarlas directamente con slash command, por ejemplo: `/angular-signals-expert`, `/nestjs-clean-architecture`, `/testing-vitest-e2e`.
+
+### Opción 3: Instalación manual
 
 Clona el repositorio y copia las carpetas de las skills al directorio de tu agente:
 
@@ -68,15 +89,21 @@ git clone https://github.com/dannielnavas/my-skill.git
 
 | Agente / Herramienta | Ruta global (usuario) | Ruta por proyecto |
 | :--- | :--- | :--- |
+| **GitHub Copilot** | `~/.copilot/skills/` | `.github/skills/` |
 | **Antigravity / Gemini** | `~/.gemini/config/skills/` | `.agents/skills/` |
 | **Claude Code** | `~/.claude/skills/` | `.claude/skills/` |
 | **Estándar Agent Skills** | `~/.agents/skills/` | `.agents/skills/` |
 
-Ejemplo copiando todas las skills a nivel global en Antigravity:
+Ejemplo copiando todas las skills a nivel global en GitHub Copilot o Antigravity:
 
 ```bash
+# GitHub Copilot
+mkdir -p ~/.copilot/skills
+cp -r my-skill/*-*/ ~/.copilot/skills/
+
+# Antigravity / Gemini
 mkdir -p ~/.gemini/config/skills
-cp -r my-skill/*/ ~/.gemini/config/skills/
+cp -r my-skill/*-*/ ~/.gemini/config/skills/
 ```
 
 ---
@@ -105,6 +132,12 @@ Cada skill incluye un script Bash ejecutable que retorna código `0` si todo pas
 ```text
 my-skill/
 ├── README.md
+├── .github/
+│   └── copilot-instructions.md   # Instrucciones de Copilot para este repositorio
+├── templates/
+│   └── copilot-instructions.md   # Plantilla lista para proyectos Angular + NestJS
+├── scripts/
+│   └── install-copilot.sh        # Instalador de skills para GitHub Copilot (global o proyecto)
 ├── spec-driven-feature/          # Fase 1: Especificación y vertical slices
 ├── nestjs-clean-architecture/    # Fase 2: Backend NestJS modular
 ├── api-contract-design/          # Fase 2: Contratos REST + OpenAPI
