@@ -108,9 +108,24 @@ cp -r my-skill/*-*/ ~/.gemini/config/skills/
 
 ---
 
+## Uso en un Flujo de Desarrollo Real
+
+Para aprovechar estas skills sin fricción ni sobre-ingeniería:
+
+- **Planifica por slices verticales**: usa [templates/feature-vertical-slice-template.md](./templates/feature-vertical-slice-template.md) para definir objetivo, fuera de alcance, criterios de aceptación, contrato API, estados de UI/permisos/accesibilidad, slices de implementación, comandos de validación y resumen final.
+- **Elige solo las skills necesarias**: consulta la [Guía de Selección de Skills y Niveles de Validación](./docs/skill-selection-and-validation.md) para ver qué combinación mínima aplicar según el tipo de cambio (feature full stack, cambio de contrato API, bug de UI, refactor Angular, autenticación/permisos o CI/CD y Docker).
+- **Valida en dos niveles**:
+  1. **Validación rápida por slice**: ejecuta únicamente el script de auditoría de la capa tocada y las pruebas enfocadas del cambio.
+  2. **Validación de integración**: antes de abrir o mergear el PR, ejecuta build, suite completa de pruebas, auditoría de seguridad (`./security-owasp-audit/scripts/audit-security.sh`) y revisión del diff (`./git-pr-craftsman/scripts/audit-pr-readiness.sh`).
+- **Adapta al proyecto existente**: cada skill indica inspeccionar primero archivos de configuración y versiones instaladas, respetar dependencias y alcance, y reportar únicamente comandos realmente ejecutados con sus resultados.
+
+---
+
 ## Scripts de Auditoría Automatizada
 
-Cada skill incluye un script Bash ejecutable que retorna código `0` si todo pasa o `1` si detecta violaciones (listo para ejecutar en local o dentro de **GitHub Actions**):
+Cada skill incluye un script Bash ejecutable que retorna código `0` si todo pasa o `1` si detecta violaciones (listo para ejecutar en local o dentro de **GitHub Actions**).
+
+> **Importante**: estos scripts buscan patrones estáticos concretos y **no sustituyen** la compilación, las pruebas automatizadas ni la revisión humana del código.
 
 | Skill | Comando | Qué valida |
 | :--- | :--- | :--- |
@@ -133,12 +148,15 @@ Cada skill incluye un script Bash ejecutable que retorna código `0` si todo pas
 my-skill/
 ├── README.md
 ├── .github/
-│   └── copilot-instructions.md   # Instrucciones de Copilot para este repositorio
+│   └── copilot-instructions.md             # Instrucciones de Copilot para este repositorio
+├── docs/
+│   └── skill-selection-and-validation.md   # Guía de selección de skills y niveles de validación
 ├── templates/
-│   └── copilot-instructions.md   # Plantilla lista para proyectos Angular + NestJS
+│   ├── copilot-instructions.md             # Plantilla de Copilot para proyectos Angular + NestJS
+│   └── feature-vertical-slice-template.md  # Plantilla reutilizable de feature por slices verticales
 ├── scripts/
-│   └── install-copilot.sh        # Instalador de skills para GitHub Copilot (global o proyecto)
-├── spec-driven-feature/          # Fase 1: Especificación y vertical slices
+│   └── install-copilot.sh                  # Instalador de skills para GitHub Copilot (global o proyecto)
+├── spec-driven-feature/                    # Fase 1: Especificación y vertical slices
 ├── nestjs-clean-architecture/    # Fase 2: Backend NestJS modular
 ├── api-contract-design/          # Fase 2: Contratos REST + OpenAPI
 ├── angular-signals-expert/       # Fase 3: Frontend Angular Signals + BEM

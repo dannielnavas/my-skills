@@ -42,6 +42,15 @@ Embed defense-in-depth security controls across **NestJS** APIs and **Angular** 
 
 ---
 
+## Adapting to Existing Projects
+
+- **Inspect Before Proposing**: Inspect existing auth guards, middleware, `main.ts`, CORS/Helmet setup, reverse proxy headers, and `package.json` dependencies before recommending security changes.
+- **Respect Installed Versions & Dependencies**: Build on the project's existing auth mechanism (JWT, sessions, OAuth/OIDC) and libraries rather than replacing the auth architecture out of scope.
+- **Stay Within Scope**: Prioritize concrete vulnerabilities in the touched surface and document broader hardening findings separately instead of forcing unrelated refactors.
+- **Report Real Verification**: Report exact commands executed (`./scripts/audit-security.sh`, `npm audit`, security tests) and real results; remember static pattern scanning does not replace security testing or manual review.
+
+---
+
 ## Reference Index
 
 | Topic | Reference |

@@ -44,6 +44,15 @@ Build inclusive **Angular** interfaces that work seamlessly with keyboards, scre
 
 ---
 
+## Adapting to Existing Projects
+
+- **Inspect Before Proposing**: Inspect existing UI primitives, design tokens, SCSS conventions, and Angular CDK/component library usage in `package.json` before proposing new components.
+- **Respect Installed Versions & Dependencies**: Reuse existing UI primitives and focus/dialog utilities already installed instead of adding new accessibility libraries without justification.
+- **Stay Within Scope**: Apply WCAG fixes to the components and templates in scope without refactoring unrelated pages or visual styles.
+- **Report Real Verification**: Report exact commands run (`./scripts/audit-a11y.sh`, component/E2E tests) and real results; note that static template checks do not replace keyboard navigation or screen-reader verification.
+
+---
+
 ## Reference Index
 
 | Topic | Reference |

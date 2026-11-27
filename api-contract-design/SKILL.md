@@ -42,6 +42,15 @@ Treat the HTTP API as a **first-class typed contract** between NestJS and Angula
 
 ---
 
+## Adapting to Existing Projects
+
+- **Inspect Before Proposing**: Inspect `src/main.ts` (global prefix, versioning), existing controllers, OpenAPI/Swagger setup, and frontend API clients before defining new endpoint conventions.
+- **Respect Installed Versions & Dependencies**: Match the project's existing error envelope, pagination format, and Swagger/OpenAPI packages; do not force new codegen tools unless requested.
+- **Stay Within Scope**: Keep contract changes backward-compatible and scoped to the target endpoints—do not break existing consumers or rewrite unrelated routes.
+- **Report Real Verification**: State the exact commands run (e.g., `./scripts/audit-api-contracts.sh`, contract/integration tests) and their actual results; never claim unrun checks passed.
+
+---
+
 ## Reference Index
 
 | Topic | Reference |

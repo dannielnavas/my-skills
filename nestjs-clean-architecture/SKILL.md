@@ -55,6 +55,15 @@ Use this skill to design, build, refactor, and audit production **NestJS** appli
 
 ---
 
+## Adapting to Existing Projects
+
+- **Inspect Before Proposing**: Read `package.json`, `nest-cli.json`, `tsconfig.json`, `src/main.ts`, and the existing module/ORM layout before introducing new folders or abstractions.
+- **Respect Installed Versions & Dependencies**: Work with the project's existing ORM (Prisma, TypeORM, Drizzle, Mongoose), validator (`class-validator` or Zod), and logger instead of introducing competing libraries.
+- **Stay Within Scope**: Do not refactor unrelated modules, global filters, or database schemas outside the task scope; introduce clean boundaries incrementally in the target domain.
+- **Report Real Verification**: Report the exact commands executed (build, tests, `./scripts/audit-nestjs-rules.sh`) and their real results—never claim unexecuted checks passed, and note that the audit script checks static patterns only.
+
+---
+
 ## Reference Index
 
 | Topic | Reference |

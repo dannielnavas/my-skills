@@ -48,6 +48,15 @@ Build deterministic, secure, and fast **GitHub Actions** pipelines that enforce 
 
 ---
 
+## Adapting to Existing Projects
+
+- **Inspect Before Proposing**: Read existing `.github/workflows/*.yml`, `package.json` scripts, lockfiles (`package-lock.json`, `pnpm-lock.yaml`, `yarn.lock`), and Node version files (`.nvmrc`) before editing pipelines.
+- **Respect Installed Versions & Dependencies**: Match the repository's real package manager, Node version, workspace layout, and deployment targets—do not invent scripts or switch package managers.
+- **Stay Within Scope**: Avoid reorganizing unrelated workflows or altering release triggers unless requested; keep changes minimal and auditable.
+- **Report Real Verification**: Report the exact checks executed (e.g., `./scripts/audit-workflows.sh`, YAML validation) and note that workflow runtime behavior is only fully verified once triggered on GitHub Actions.
+
+---
+
 ## Reference Index
 
 | Topic | Reference |

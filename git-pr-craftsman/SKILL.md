@@ -46,6 +46,15 @@ Keep Git history readable, bisect-friendly, and release-ready while making every
 
 ---
 
+## Adapting to Existing Projects
+
+- **Inspect Before Proposing**: Check `.github/pull_request_template.md`, commitlint/husky configs, and recent `git log` messages to match the repository's actual branch and commit conventions.
+- **Respect Installed Versions & Dependencies**: Reuse existing Git hooks and linters; do not add commit tooling or CI checks outside the task scope.
+- **Stay Within Scope**: Keep commits and PRs strictly tied to the requested change; flag unrelated findings as follow-ups rather than bundling them into the diff.
+- **Report Real Verification**: Report the exact git/audit commands executed (`./scripts/audit-pr-readiness.sh`, build, tests) and their true results; never mark PR checklist items as verified if they were not run.
+
+---
+
 ## Reference Index
 
 | Topic | Reference |

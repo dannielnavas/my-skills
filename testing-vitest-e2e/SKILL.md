@@ -50,6 +50,15 @@ Build a practical testing pyramid that catches real regressions quickly without 
 
 ---
 
+## Adapting to Existing Projects
+
+- **Inspect Before Proposing**: Check `package.json`, `vitest.config.*`, `jest.config.*`, `playwright.config.*`, or `cypress.config.*` and existing test helpers before creating test files or configs.
+- **Respect Installed Versions & Dependencies**: Use the test runner and E2E framework already installed in the repo (do not migrate Jest to Vitest or Cypress to Playwright unless explicitly requested).
+- **Stay Within Scope**: Focus tests on the behavior changed by the current task; avoid rewriting unrelated legacy test suites.
+- **Report Real Verification**: Report the exact test and audit commands executed (`./scripts/audit-test-quality.sh`, Vitest, Playwright/Cypress) and real pass/fail counts—never claim tests passed without running them.
+
+---
+
 ## Reference Index
 
 | Topic | Reference |

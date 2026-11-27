@@ -49,6 +49,15 @@ Package **NestJS** and **Angular** applications into minimal, immutable, non-roo
 
 ---
 
+## Adapting to Existing Projects
+
+- **Inspect Before Proposing**: Inspect existing `Dockerfile*`, `.dockerignore`, `docker-compose*.yml`, `nginx*.conf`, `package.json` build outputs, and health endpoints before changing container setups.
+- **Respect Installed Versions & Dependencies**: Align base image Node/DB versions with `package.json` engines and existing infrastructure manifests; do not introduce new orchestrators or services outside scope.
+- **Stay Within Scope**: Harden or fix only the container/infra files relevant to the task without rewriting working deployment topology unnecessarily.
+- **Report Real Verification**: Report exact commands run (`./scripts/audit-docker-infra.sh`, `docker build`, `docker compose config`) and real outputs; never claim a container builds or runs if it was not tested.
+
+---
+
 ## Reference Index
 
 | Topic | Reference |

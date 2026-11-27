@@ -56,6 +56,15 @@ Never write production code from an ambiguous requirement. Use this skill to pro
 
 ---
 
+## Adapting to Existing Projects
+
+- **Inspect Before Proposing**: Check `package.json`, existing docs/ADRs, API routes, and folder conventions in the target repo so the spec reflects real paths, stack versions, and naming.
+- **Respect Installed Versions & Dependencies**: Anchor contracts, migrations, and UI states to the frameworks and libraries already installed—do not spec new tools unless explicitly requested.
+- **Stay Within Scope**: Keep Non-Goals explicit and avoid proposing repo-wide architectural rewrites inside a feature spec.
+- **Report Real Verification**: Report whether `./scripts/audit-spec.sh` was executed and its real output; never claim validation passed without running it.
+
+---
+
 ## Reference Index
 
 | Topic | Reference |

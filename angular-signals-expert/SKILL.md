@@ -67,6 +67,15 @@ Follow these steps whenever creating or refactoring Angular code:
 
 ---
 
+## Adapting to Existing Projects
+
+- **Inspect Before Proposing**: Read `package.json`, `angular.json`, `tsconfig.json`, and existing folder/style conventions before scaffolding new directories or changing patterns.
+- **Respect Installed Versions & Dependencies**: Use only Angular APIs supported by the installed `@angular/core` version (e.g., verify availability of `linkedSignal`, `httpResource`, or Zoneless APIs) and avoid adding new packages without justification.
+- **Stay Within Scope**: Do not rewrite unrelated `NgModule`s, RxJS services, or CSS architecture outside the task; apply modern rules incrementally to touched files.
+- **Report Real Verification**: List the exact commands executed (`ng build`, tests, `./scripts/audit-angular-rules.sh`) and their actual outcomes—never claim checks passed if they were not run, and remember the audit script checks static patterns only.
+
+---
+
 ## Reference Index (Load On Demand)
 
 | Topic | Reference |
