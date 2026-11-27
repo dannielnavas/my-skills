@@ -1,0 +1,56 @@
+---
+name: ui-accessibility-expert
+description: >-
+  Expert guide for building WCAG 2.1 AA accessible Angular UI components with
+  semantic HTML, full keyboard navigation, proper ARIA attributes, focus
+  management, contrast compliance, and complete async UI states. Use this skill
+  when creating Angular UI components, dialogs, forms, tables, or auditing
+  HTML/SCSS templates for accessibility.
+---
+
+# UI Accessibility Expert (WCAG 2.1 AA for Angular)
+
+Build inclusive **Angular** interfaces that work seamlessly with keyboards, screen readers, and assistive technologies while complementing `angular-signals-expert` and strict BEM SCSS.
+
+---
+
+## Non-Negotiable Rules
+
+1. **Semantic HTML First**: Use `<button>`, `<a href>`, `<nav>`, `<main>`, `<header>`, `<label>`, and native `<dialog>` instead of clickable `<div>` or `<span>` elements.
+2. **Every Interactive Control Has an Accessible Name**: Icon-only buttons must have `aria-label`; every `<input>`, `<select>`, and `<textarea>` must be linked to a `<label for>` or `aria-labelledby`.
+3. **Full Keyboard Operability & Visible Focus**: Every action reachable by mouse must work via `Tab`, `Shift+Tab`, `Enter`, `Space`, and `Escape`. Never remove focus outlines (`outline: none`) without providing a clear `:focus-visible` ring.
+4. **Live Regions for Async States**: Announce status updates with `role="status"` (`aria-live="polite"`) and errors with `role="alert"` (`aria-live="assertive"`).
+5. **Contrast & Motion Respect**: Maintain at least **4.5:1** text contrast (3:1 for large text/UI components) and honor `@media (prefers-reduced-motion: reduce)` for animations.
+6. **Meaningful `alt` Text**: Informative images require descriptive `alt`; purely decorative images and SVG icons require `alt=""` or `aria-hidden="true"`.
+
+---
+
+## Accessibility Workflow
+
+### 1. Structure Landmarks & Headings
+- Include a skip link (`Skip to main content`), one `<main>`, and sequential heading levels (`h1` → `h2` → `h3` without skipping).
+- Read [wcag-angular-patterns.md](./references/wcag-angular-patterns.md).
+
+### 2. Implement Accessible Interactive Components
+- Use native `<dialog>` or CDK `cdkTrapFocus` for modals, restore focus to the trigger element on close, and close on `Escape`.
+- Bind form validation errors via `aria-invalid` and `aria-describedby`.
+- Review [accessible-dialog.component.ts](./examples/accessible-dialog.component.ts).
+
+### 3. Audit Templates Automatically
+- Run the accessibility static checker against Angular templates:
+  ```bash
+  ./scripts/audit-a11y.sh <path-to-src>
+  ```
+
+---
+
+## Reference Index
+
+| Topic | Reference |
+| :--- | :--- |
+| WCAG 2.1 AA checklist & Angular ARIA/keyboard patterns | [references/wcag-angular-patterns.md](./references/wcag-angular-patterns.md) |
+
+## Examples & Scripts
+
+- [examples/accessible-dialog.component.ts](./examples/accessible-dialog.component.ts) — Accessible Angular Signal dialog component with keyboard and ARIA support
+- [scripts/audit-a11y.sh](./scripts/audit-a11y.sh) — Automated static accessibility audit for Angular HTML templates and SCSS

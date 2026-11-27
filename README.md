@@ -1,14 +1,36 @@
-# My Skills — Agent Skills Collection
+# My Skills — Full-Stack Agent Skills Collection
 
-Repositorio de **Agent Skills** reutilizables diseñadas para extender las capacidades de agentes de desarrollo con IA (Antigravity, Claude Code, Cursor, Codex, entre otros compatibles con el estándar abierto de Agent Skills).
+Colección de **Agent Skills** diseñadas para cubrir un flujo completo de desarrollo full-stack con **Angular (Signals)**, **NestJS**, **Vitest**, **Playwright / Cypress**, **GitHub Actions** y **Docker / Infraestructura**. Compatibles con Antigravity, Claude Code, Cursor, Codex y cualquier agente que soporte el estándar abierto de Agent Skills.
 
 ---
 
-## Skills disponibles
+## Flujo de Desarrollo End-to-End
 
-| Skill | Descripción | Documentación |
-| :--- | :--- | :--- |
-| **`angular-signals-expert`** | Guía experta para diseñar, implementar, refactorizar y auditar aplicaciones **Angular 19/20+** con enfoque **Signals-first**, RxJS estrictamente mínimo, **Signal Stores nativos**, arquitectura **Standalone + Zoneless** y estilos **BEM SCSS** estrictos. | [SKILL.md](./angular-signals-expert/SKILL.md) |
+```mermaid
+flowchart LR
+    A["1. Especificación<br/>spec-driven-feature"] --> B["2. Backend & API<br/>nestjs-clean-architecture<br/>api-contract-design"]
+    B --> C["3. Frontend & UI<br/>angular-signals-expert<br/>ui-accessibility-expert"]
+    C --> D["4. Testing & Seguridad<br/>testing-vitest-e2e<br/>security-owasp-audit"]
+    D --> E["5. Git & PRs<br/>git-pr-craftsman"]
+    E --> F["6. CI/CD & Infra<br/>github-actions-cicd<br/>docker-infra-expert"]
+```
+
+---
+
+## Catálogo de Skills (10)
+
+| Fase | Skill | Descripción | Guía |
+| :--- | :--- | :--- | :--- |
+| **1. Especificación** | `spec-driven-feature` | Convierte requerimientos en especificaciones técnicas full-stack (objetivos, non-goals, contratos API, estados UI, casos borde y vertical slices). | [SKILL.md](./spec-driven-feature/SKILL.md) |
+| **2. Backend** | `nestjs-clean-architecture` | Arquitectura modular en NestJS: controladores delgados, casos de uso, DTOs estrictos, errores RFC 9457, config tipada y transacciones/migraciones seguras. | [SKILL.md](./nestjs-clean-architecture/SKILL.md) |
+| **2. Contratos API** | `api-contract-design` | Diseño REST/OpenAPI consistente entre NestJS y Angular: versionado, paginación estándar, idempotencia, unidades menores de moneda y generación de tipos. | [SKILL.md](./api-contract-design/SKILL.md) |
+| **3. Frontend** | `angular-signals-expert` | Angular 19/20+ con enfoque Signals-first, RxJS mínimo, Signal Stores nativos, Standalone + Zoneless y BEM SCSS estricto. | [SKILL.md](./angular-signals-expert/SKILL.md) |
+| **3. Accesibilidad** | `ui-accessibility-expert` | Accesibilidad WCAG 2.1 AA en Angular: HTML semántico, navegación por teclado, foco visible, ARIA y live regions para estados asíncronos. | [SKILL.md](./ui-accessibility-expert/SKILL.md) |
+| **4. Testing** | `testing-vitest-e2e` | Pruebas deterministas y anti-flaky: Vitest para unit/integración (Angular + NestJS) y Playwright/Cypress para E2E con selectores accesibles. | [SKILL.md](./testing-vitest-e2e/SKILL.md) |
+| **4. Seguridad** | `security-owasp-audit` | Hardening OWASP Top 10 para Angular y NestJS: RBAC/multi-tenant, Helmet, CORS estricto, cookies HttpOnly, sanitización y control de secretos. | [SKILL.md](./security-owasp-audit/SKILL.md) |
+| **5. Git & PRs** | `git-pr-craftsman` | Conventional Commits, ramas limpias, PRs pequeños enfocados en vertical slices, auto-revisión y code review basado en riesgos. | [SKILL.md](./git-pr-craftsman/SKILL.md) |
+| **6. CI/CD** | `github-actions-cicd` | Pipelines en GitHub Actions seguros y rápidos: permisos mínimos, concurrencia, timeouts, caché, Vitest en paralelo y reportes Playwright/Cypress. | [SKILL.md](./github-actions-cicd/SKILL.md) |
+| **6. Infraestructura** | `docker-infra-expert` | Dockerfiles multi-stage non-root para NestJS y Angular (Nginx SPA hardened), `docker-compose` reproducible, healthchecks y configuración 12-Factor. | [SKILL.md](./docker-infra-expert/SKILL.md) |
 
 ---
 
@@ -16,20 +38,21 @@ Repositorio de **Agent Skills** reutilizables diseñadas para extender las capac
 
 ### Opción 1: Con Skills CLI (Recomendado)
 
-Requiere Node.js (`npx`). Puedes instalar las skills directamente desde GitHub usando el ecosistema [skills.sh](https://skills.sh/):
+Requiere Node.js (`npx`). Instala todas las skills del repositorio o solo las que necesites usando [skills.sh](https://skills.sh/):
 
 ```bash
 # Instalar todas las skills del repositorio (interactivo)
 npx skills add dannielnavas/my-skill
 
-# Instalar una skill específica
+# Instalar una skill específica (ejemplo: angular-signals-expert o nestjs-clean-architecture)
 npx skills add dannielnavas/my-skill@angular-signals-expert
+npx skills add dannielnavas/my-skill@nestjs-clean-architecture
 
-# Instalar de forma global (nivel de usuario) sin confirmación interactiva
-npx skills add dannielnavas/my-skill@angular-signals-expert -g -y
+# Instalar de forma global (nivel usuario) sin confirmación interactiva
+npx skills add dannielnavas/my-skill -g -y
 ```
 
-Para mantener tus skills actualizadas más adelante:
+Para actualizar las skills instaladas:
 
 ```bash
 npx skills update
@@ -37,13 +60,11 @@ npx skills update
 
 ### Opción 2: Instalación manual
 
-Si prefieres clonar el repositorio y copiar la carpeta de la skill manualmente:
+Clona el repositorio y copia las carpetas de las skills al directorio de tu agente:
 
 ```bash
 git clone https://github.com/dannielnavas/my-skill.git
 ```
-
-Luego copia la carpeta `angular-signals-expert/` al directorio de skills de tu agente o proyecto:
 
 | Agente / Herramienta | Ruta global (usuario) | Ruta por proyecto |
 | :--- | :--- | :--- |
@@ -51,93 +72,76 @@ Luego copia la carpeta `angular-signals-expert/` al directorio de skills de tu a
 | **Claude Code** | `~/.claude/skills/` | `.claude/skills/` |
 | **Estándar Agent Skills** | `~/.agents/skills/` | `.agents/skills/` |
 
-Ejemplo para instalación global en Antigravity:
+Ejemplo copiando todas las skills a nivel global en Antigravity:
 
 ```bash
 mkdir -p ~/.gemini/config/skills
-cp -r my-skill/angular-signals-expert ~/.gemini/config/skills/
+cp -r my-skill/*/ ~/.gemini/config/skills/
 ```
 
 ---
 
-## Estructura del repositorio
+## Scripts de Auditoría Automatizada
+
+Cada skill incluye un script Bash ejecutable que retorna código `0` si todo pasa o `1` si detecta violaciones (listo para ejecutar en local o dentro de **GitHub Actions**):
+
+| Skill | Comando | Qué valida |
+| :--- | :--- | :--- |
+| `spec-driven-feature` | `./spec-driven-feature/scripts/audit-spec.sh <spec.md>` | Secciones obligatorias y formato Given/When/Then |
+| `nestjs-clean-architecture` | `./nestjs-clean-architecture/scripts/audit-nestjs-rules.sh <src>` | `process.env`, `@Body(): any`, ORM en controllers, `forwardRef`, `ValidationPipe` |
+| `api-contract-design` | `./api-contract-design/scripts/audit-api-contracts.sh <src>` | `@ApiTags`, rutas en kebab-case minúsculas y errores HTTP reales |
+| `angular-signals-expert` | `./angular-signals-expert/scripts/audit-angular-rules.sh <src>` | Decoradores/directivas legacy, `BehaviorSubject`, `.subscribe()`, `OnPush`, BEM |
+| `ui-accessibility-expert` | `./ui-accessibility-expert/scripts/audit-a11y.sh <src>` | `<div (click)>`, `<img>` sin `alt`, `tabindex` positivo, `outline: none` |
+| `testing-vitest-e2e` | `./testing-vitest-e2e/scripts/audit-test-quality.sh <tests>` | `.only`, `waitForTimeout`, `cy.wait(<ms>)`, XPath, `.skip` |
+| `security-owasp-audit` | `./security-owasp-audit/scripts/audit-security.sh <repo>` | Secretos hardcodeados, `bypassSecurityTrust*`, `eval`, SQL inseguro, CORS `*` |
+| `git-pr-craftsman` | `./git-pr-craftsman/scripts/audit-pr-readiness.sh main` | Árbol limpio, debug leftovers, tamaño del diff y Conventional Commits |
+| `github-actions-cicd` | `./github-actions-cicd/scripts/audit-workflows.sh .github/workflows` | `permissions:`, `timeout-minutes:`, `npm ci` y prevención de script injection |
+| `docker-infra-expert` | `./docker-infra-expert/scripts/audit-docker-infra.sh <repo>` | Tags `:latest`, usuario `USER` non-root, `HEALTHCHECK`, `.env` en imágenes |
+
+---
+
+## Estructura del Repositorio
 
 ```text
 my-skill/
 ├── README.md
-└── angular-signals-expert/
-    ├── SKILL.md                         # Instrucciones principales y flujo de trabajo
-    ├── references/                      # Guías técnicas detalladas (carga bajo demanda)
-    │   ├── architecture.md              # Estructura feature-first, Standalone, Zoneless, DI y Routing
-    │   ├── signals-first.md             # Signals, computed, linkedSignal, httpResource y Signal Stores
-    │   ├── minimal-rxjs.md              # Matriz de reemplazo de RxJS y fronteras permitidas
-    │   ├── bem-styles.md                # BEM estricto en SCSS, :host y tokens CSS
-    │   └── quality-and-testing.md       # Strict mode, testing con Signals, rendimiento y accesibilidad
-    ├── examples/                        # Implementaciones de referencia listas para consultar
-    │   ├── feature-store.ts             # Signal Store nativo con estado asíncrono y selectores computed()
-    │   ├── smart-component.ts           # Componente contenedor (OnPush, inject(), @if/@for)
-    │   ├── dumb-component.ts            # Componente presentacional puro (input(), output(), model())
-    │   └── dumb-component.scss          # Estilos BEM estrictos con :host y custom properties
-    └── scripts/
-        └── audit-angular-rules.sh       # Script automatizado de auditoría de antipatrones
+├── spec-driven-feature/          # Fase 1: Especificación y vertical slices
+├── nestjs-clean-architecture/    # Fase 2: Backend NestJS modular
+├── api-contract-design/          # Fase 2: Contratos REST + OpenAPI
+├── angular-signals-expert/       # Fase 3: Frontend Angular Signals + BEM
+├── ui-accessibility-expert/      # Fase 3: Accesibilidad WCAG 2.1 AA
+├── testing-vitest-e2e/           # Fase 4: Vitest + Playwright / Cypress
+├── security-owasp-audit/         # Fase 4: Seguridad OWASP Top 10
+├── git-pr-craftsman/             # Fase 5: Conventional Commits y PRs
+├── github-actions-cicd/          # Fase 6: Pipelines GitHub Actions
+└── docker-infra-expert/          # Fase 6: Docker multi-stage e infraestructura
+```
+
+Cada carpeta de skill sigue el mismo patrón modular:
+
+```text
+<nombre-skill>/
+├── SKILL.md           # Frontmatter YAML, reglas no negociables y flujo de trabajo
+├── references/        # Documentación técnica profunda (carga bajo demanda)
+├── examples/          # Código, plantillas o configuraciones listas para usar
+└── scripts/           # Script Bash de auditoría estática (exit 0 / exit 1)
 ```
 
 ---
 
-## Qué incluye `angular-signals-expert`
+## Ejemplos de Uso con tu Agente de IA
 
-### Reglas principales
-1. **Standalone & Zoneless-Ready**: Sin `NgModule`; todos los componentes usan `ChangeDetectionStrategy.OnPush` y configuración preparada para `provideZonelessChangeDetection()`.
-2. **Signals First**: Estado reactivo con `signal()`, `computed()` y `linkedSignal()`, además de APIs modernas de componentes (`input()`, `output()`, `model()`, `viewChild()`, `contentChild()`).
-3. **Native Signal Stores**: Estado de cada feature en servicios inyectables con signals privados (`#state`), selectores de solo lectura (`.asReadonly()` / `computed()`) y métodos explícitos de mutación (sin `BehaviorSubject`).
-4. **Frontera mínima de RxJS**: RxJS restringido exclusivamente a `data-access/` para flujos asíncronos complejos (`debounceTime` + `switchMap`, WebSockets, reintentos), convertido en la frontera mediante `httpResource()`, `rxResource()`, `toSignal()` o `firstValueFrom()`. Sin `.subscribe()` en componentes.
-5. **Sintaxis moderna de Angular**: Uso de `inject()` en lugar de inyección por constructor y control de flujo nativo (`@if`, `@for` con `track`, `@switch`, `@defer`).
-6. **BEM estricto en SCSS**: Clases `.block`, `&__element` y `&--modifier`, máximo 1 nivel de anidamiento BEM, sin dobles elementos (`.a__b__c`), sin `::ng-deep`, sin `!important`, sin selectores por ID ni etiquetas HTML sueltas.
+- *"Usa `spec-driven-feature` para redactar la especificación técnica y los vertical slices de un módulo de facturación."*
+- *"Implementa el endpoint `POST /api/v1/orders` en NestJS siguiendo `nestjs-clean-architecture` y `api-contract-design`."*
+- *"Crea la vista y Signal Store de órdenes en Angular aplicando `angular-signals-expert` y `ui-accessibility-expert`."*
+- *"Agrega pruebas unitarias en Vitest y un flujo E2E en Playwright con `testing-vitest-e2e`."*
+- *"Genera el workflow de CI en GitHub Actions y los Dockerfiles multi-stage con `github-actions-cicd` y `docker-infra-expert`."*
 
 ---
 
-## Uso
+## Cómo Agregar Nuevas Skills
 
-### Con tu agente de IA
-
-Una vez instalada la skill, el agente la detectará automáticamente cuando trabajes en tareas de Angular. Algunos ejemplos de prompts:
-
-- *"Crea una feature `products` en Angular siguiendo arquitectura feature-first con un Signal Store nativo y componentes smart/dumb."*
-- *"Migra este servicio basado en `BehaviorSubject` y este componente con `@Input`/`*ngIf` a Angular moderno con Signals."*
-- *"Audita la carpeta `src/app` de mi proyecto Angular y corrige las violaciones de buenas prácticas y BEM SCSS."*
-- *"Refactoriza estos estilos SCSS para cumplir con BEM estricto y variables CSS."*
-
-### Script de auditoría automatizada
-
-La skill incluye un script Bash para detectar antipatrones directamente sobre cualquier directorio `src` de Angular:
-
-```bash
-# Dar permisos de ejecución (solo la primera vez si es necesario)
-chmod +x ./angular-signals-expert/scripts/audit-angular-rules.sh
-
-# Ejecutar la auditoría sobre tu proyecto Angular
-./angular-signals-expert/scripts/audit-angular-rules.sh /ruta/a/tu-proyecto/src
-```
-
-El script verifica automáticamente 8 reglas:
-1. Ausencia de decoradores legacy (`@Input`, `@Output`, `@ViewChild`, `@ContentChild`, `@NgModule`).
-2. Ausencia de directivas estructurales legacy (`*ngIf`, `*ngFor`, `*ngSwitch`).
-3. Ausencia de `BehaviorSubject` en código de producción.
-4. Ausencia de `.subscribe()` dentro de archivos `*.component.ts`.
-5. Presencia obligatoria de `ChangeDetectionStrategy.OnPush` en todos los `@Component`.
-6. Ausencia de `::ng-deep` en hojas de estilo.
-7. Ausencia de `!important` en hojas de estilo.
-8. Ausencia de violaciones de doble elemento BEM (`__a__b`).
-
-El script finaliza con código de salida `0` si no hay violaciones o `1` si encuentra incumplimientos (útil para integrarlo en pipelines de CI/CD o hooks de Git).
-
----
-
-## Cómo agregar nuevas skills
-
-Para añadir una nueva skill a este repositorio:
-
-1. Crea una nueva carpeta en la raíz con el nombre de la skill en `kebab-case` (por ejemplo, `mi-nueva-skill/`).
-2. Agrega un archivo `SKILL.md` con frontmatter YAML (`name` y `description`) y las instrucciones principales.
-3. Opcionalmente, organiza material de apoyo en subcarpetas estándar: `references/`, `examples/` y `scripts/`.
-4. Registra la nueva skill en la tabla de **Skills disponibles** de este `README.md`.
+1. Crea una carpeta en la raíz en `kebab-case` (ej. `mi-nueva-skill/`).
+2. Añade `SKILL.md` con frontmatter YAML (`name` y `description`), reglas claras y flujo paso a paso.
+3. Incluye `references/`, `examples/` y un script ejecutable en `scripts/` cuando aplique (`chmod +x`).
+4. Registra la skill en el catálogo y la tabla de scripts de este `README.md`.
