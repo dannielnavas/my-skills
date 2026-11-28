@@ -1,11 +1,12 @@
 ---
 name: docker-infra-expert
 description: >-
-  Expert guide for containerizing and operating Angular and NestJS applications
-  with production-grade multi-stage Dockerfiles, non-root users, optimized
-  Nginx SPA serving, reproducible docker-compose stacks, healthchecks, and
-  twelve-factor configuration. Use this skill when writing Dockerfiles,
-  docker-compose.yml, Nginx configs, health probes, or auditing infrastructure.
+  Expert guide for containerizing and operating Angular and NestJS apps with
+  multi-stage Dockerfiles, non-root users, hardened Nginx SPA serving,
+  reproducible docker-compose stacks, healthchecks, and twelve-factor config.
+  Use when writing or auditing Dockerfiles, compose files, or Nginx configs. Do
+  NOT use for GitHub Actions YAML workflows (use github-actions-cicd) or
+  application feature code, UI bugs, and API contracts.
 ---
 
 # Docker & Production Infrastructure Expert

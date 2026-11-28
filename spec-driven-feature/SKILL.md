@@ -2,10 +2,11 @@
 name: spec-driven-feature
 description: >-
   Transform vague requirements or user stories into concise, unambiguous
-  full-stack technical specifications before writing code. Use this skill when
-  starting a new feature, scoping an epic, aligning Angular frontend and NestJS
-  backend contracts, defining acceptance criteria and edge cases, or breaking
-  work into vertical slices.
+  full-stack technical specifications before writing code. Use when starting a
+  new feature, scoping an epic, aligning Angular and NestJS contracts, defining
+  acceptance criteria and edge cases, or slicing work vertically. Do NOT use
+  for small UI-only bug fixes, isolated Angular refactors, or quick CI/Docker
+  tweaks that do not need a formal spec.
 ---
 
 # Spec-Driven Feature Design

@@ -3,9 +3,10 @@ name: clean-code-solid-kiss
 description: >-
   Pragmatic TypeScript design and refactoring guide applying SOLID, KISS,
   YAGNI, DRY (Rule of Three), composition over inheritance, and low-complexity
-  code hygiene across Angular and NestJS. Use this skill when refactoring
-  complex services/components, reviewing code maintainability, designing
-  extensible domain logic, or eliminating over-engineering and God classes.
+  hygiene across Angular and NestJS. Use when refactoring God classes, reducing
+  complexity, or reviewing maintainability. Do NOT use for Angular Signals/BEM
+  API migrations (use angular-signals-expert), writing test suites (use
+  testing-vitest-e2e), or Docker/CI pipeline setup.
 ---
 
 # Clean Code: SOLID, KISS & YAGNI (TypeScript)

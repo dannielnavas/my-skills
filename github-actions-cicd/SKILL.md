@@ -1,11 +1,12 @@
 ---
 name: github-actions-cicd
 description: >-
-  Expert guide for designing fast, secure, and maintainable GitHub Actions
-  CI/CD pipelines for Angular, NestJS, Vitest, Playwright/Cypress, and Docker
-  deployments. Use this skill when creating or optimizing .github/workflows
-  files, adding caching and parallelism, hardening workflow permissions, or
-  automating releases and environment deployments.
+  Expert guide for designing fast, secure GitHub Actions CI/CD pipelines for
+  Angular, NestJS, Vitest, Playwright/Cypress, and Docker deployments. Use when
+  creating or auditing .github/workflows files, caching, permissions, npm audit
+  gates, or release automation. Do NOT use for Dockerfile/Nginx container setup
+  (use docker-infra-expert) or application feature implementation, UI bugs, and
+  API contract design.
 ---
 
 # GitHub Actions CI/CD Expert

@@ -2,10 +2,11 @@
 name: ui-accessibility-expert
 description: >-
   Expert guide for building WCAG 2.1 AA accessible Angular UI components with
-  semantic HTML, full keyboard navigation, proper ARIA attributes, focus
-  management, contrast compliance, and complete async UI states. Use this skill
-  when creating Angular UI components, dialogs, forms, tables, or auditing
-  HTML/SCSS templates for accessibility.
+  semantic HTML, keyboard navigation, ARIA attributes, focus management,
+  contrast compliance, and async live regions. Use when building dialogs,
+  forms, or auditing HTML/SCSS templates for accessibility. Do NOT use for
+  Angular Signal Store architecture or RxJS migrations (use
+  angular-signals-expert), backend APIs, or E2E test suites.
 ---
 
 # UI Accessibility Expert (WCAG 2.1 AA for Angular)

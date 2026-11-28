@@ -2,9 +2,11 @@
 name: security-owasp-audit
 description: >-
   Full-stack OWASP Top 10 security hardening and auditing for Angular and
-  NestJS applications. Use this skill when implementing authentication, RBAC,
-  CORS, Helmet, rate limiting, XSS/CSRF/SQLi defenses, secret hygiene, or
-  running pre-release security audits.
+  NestJS applications. Use when implementing auth, RBAC, tenant isolation,
+  CORS, Helmet, rate limiting, SSRF/XSS/SQLi defenses, secret hygiene, or
+  pre-release security reviews. Do NOT use for routine UI layout or BEM styling
+  bugs, WCAG accessibility audits, or general Angular/NestJS refactoring
+  unrelated to security.
 ---
 
 # Security & OWASP Audit (Angular + NestJS)

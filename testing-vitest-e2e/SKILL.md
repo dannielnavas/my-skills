@@ -3,9 +3,10 @@ name: testing-vitest-e2e
 description: >-
   Expert guide for writing fast, deterministic, anti-flaky tests across Angular
   and NestJS using Vitest for unit/integration tests and Playwright or Cypress
-  for E2E tests. Use this skill when designing a test strategy, writing Vitest
-  specs for NestJS use cases or Angular Signal Stores, authoring Playwright or
-  Cypress suites, eliminating flaky tests, or auditing test quality.
+  for E2E suites. Use when designing test strategy, writing specs for NestJS
+  use cases or Angular Signal Stores, fixing flaky E2E tests, or auditing test
+  quality. Do NOT use for production Angular/NestJS architecture refactors,
+  BEM styling, or Docker and GitHub Actions setup.
 ---
 
 # Testing Strategy: Vitest + Playwright / Cypress

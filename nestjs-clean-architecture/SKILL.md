@@ -1,11 +1,12 @@
 ---
 name: nestjs-clean-architecture
 description: >-
-  Expert guide for building and refactoring maintainable NestJS backend
-  applications using modular domain boundaries, thin controllers, explicit use
-  cases, strict DTO validation, RFC 9457 error handling, typed configuration,
-  and safe database migrations. Use this skill when creating NestJS modules,
-  REST endpoints, services, repositories, guards, or auditing NestJS backends.
+  Expert guide for building and refactoring maintainable NestJS backends using
+  modular domain boundaries, thin controllers, explicit use cases, strict DTO
+  validation, RFC 9457 errors, typed config, and safe DB migrations. Use when
+  creating or auditing NestJS modules, endpoints, services, repositories, or
+  guards. Do NOT use for Angular UI/Signals tasks (use angular-signals-expert),
+  WCAG accessibility, or Docker/GitHub Actions pipelines.
 ---
 
 # NestJS Clean Architecture

@@ -2,9 +2,11 @@
 name: api-contract-design
 description: >-
   Expert guide for designing consistent, versioned REST and OpenAPI contracts
-  shared between NestJS backends and Angular frontends. Use this skill when
-  defining HTTP endpoints, pagination, filtering, RFC 9457 error responses,
-  idempotency headers, or generating/syncing TypeScript API types.
+  shared between NestJS backends and Angular frontends. Use when defining HTTP
+  endpoints, pagination, filtering, RFC 9457 error responses, idempotency
+  headers, or syncing TypeScript API types. Do NOT use for UI-only styling or
+  accessibility bugs, internal SOLID refactoring without HTTP changes, or
+  Docker and GitHub Actions configuration.
 ---
 
 # API Contract Design (NestJS ↔ Angular)

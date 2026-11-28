@@ -2,11 +2,12 @@
 name: angular-signals-expert
 description: >-
   Expert guide for building and refactoring modern Angular frontend applications
-  using a Signals-first paradigm, minimal RxJS, native Signal Stores, solid
-  feature-first architecture, and strict BEM SCSS styling. Use this skill when
-  creating Angular apps, features, components, or stores; migrating RxJS-heavy
-  code to Signals; designing Angular folder architecture; writing BEM SCSS
-  styles; or auditing Angular codebases for modern best practices.
+  using a Signals-first paradigm, minimal RxJS, native Signal Stores,
+  feature-first architecture, and strict BEM SCSS. Use when creating Angular
+  features, components, or stores, migrating RxJS to Signals, or auditing
+  Angular code. Do NOT use for WCAG ARIA/keyboard audits (use
+  ui-accessibility-expert), E2E/Vitest strategy (use testing-vitest-e2e), or
+  NestJS backend, Docker, and CI/CD tasks.
 ---
 
 # Angular Signals Expert

@@ -2,9 +2,11 @@
 name: git-pr-craftsman
 description: >-
   Enforce clean Git history, Conventional Commits, small focused pull requests,
-  self-review checklists, and risk-based code reviews. Use this skill when
-  preparing commits, creating pull requests, structuring branches, or reviewing
-  pull requests across Angular, NestJS, and infrastructure repositories.
+  self-review checklists, and risk-based code reviews. Use when preparing
+  commits, opening or reviewing pull requests, or structuring branches across
+  Angular, NestJS, and infra repos. Do NOT use for writing new feature specs
+  from scratch (use spec-driven-feature) or implementing framework-specific
+  code, tests, or Dockerfiles.
 ---
 
 # Git & Pull Request Craftsman
