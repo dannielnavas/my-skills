@@ -73,3 +73,7 @@ Build a practical testing pyramid that catches real regressions quickly without 
 - [examples/orders-e2e.playwright.spec.ts](./examples/orders-e2e.playwright.spec.ts) — Playwright E2E spec with role selectors and web-first assertions
 - [examples/orders-e2e.cypress.cy.ts](./examples/orders-e2e.cypress.cy.ts) — Cypress E2E spec with network intercept aliases
 - [scripts/audit-test-quality.sh](./scripts/audit-test-quality.sh) — Automated anti-pattern checker for Vitest/Playwright/Cypress files
+
+---
+
+Verified with: TODO (no `package.json` in repo; confirm exact `vitest`, `@playwright/test`, or `cypress` versions in target project) (2026-11-27)

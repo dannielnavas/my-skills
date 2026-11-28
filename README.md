@@ -153,14 +153,10 @@ cp -r my-skills/*-*/ ~/.gemini/config/skills/
 
 ## Uso en un Flujo de Desarrollo Real
 
-Para aprovechar estas skills sin fricción ni sobre-ingeniería:
-
-- **Planifica por slices verticales**: usa [templates/feature-vertical-slice-template.md](./templates/feature-vertical-slice-template.md) para definir objetivo, fuera de alcance, criterios de aceptación, contrato API, estados de UI/permisos/accesibilidad, slices de implementación, comandos de validación y resumen final.
-- **Elige solo las skills necesarias**: consulta la [Guía de Selección de Skills y Niveles de Validación](./docs/skill-selection-and-validation.md) para ver qué combinación mínima aplicar según el tipo de cambio (feature full stack, cambio de contrato API, bug de UI, refactor Angular, autenticación/permisos o CI/CD y Docker).
-- **Valida en dos niveles**:
-  1. **Validación rápida por slice**: ejecuta únicamente el script de auditoría de la capa tocada y las pruebas enfocadas del cambio.
-  2. **Validación de integración**: antes de abrir o mergear el PR, ejecuta build, suite completa de pruebas, auditoría de seguridad (`./security-owasp-audit/scripts/audit-security.sh`) y revisión del diff (`./git-pr-craftsman/scripts/audit-pr-readiness.sh`).
-- **Adapta al proyecto existente**: cada skill indica inspeccionar primero archivos de configuración y versiones instaladas, respetar dependencias y alcance, y reportar únicamente comandos realmente ejecutados con sus resultados.
+- **Plantilla por slices verticales**: [templates/feature-vertical-slice-template.md](./templates/feature-vertical-slice-template.md)
+- **Selección de skills por tipo de cambio y niveles de validación**: [docs/skill-selection-and-validation.md](./docs/skill-selection-and-validation.md)
+- **Propuesta opcional de reglas AST (`angular-eslint`)**: [docs/angular-eslint-proposal.md](./docs/angular-eslint-proposal.md)
+- **Reglas detalladas por skill**: consulta directamente cada `SKILL.md` en el catálogo superior (sin duplicarlas aquí).
 
 ---
 
@@ -196,9 +192,14 @@ my-skills/
 ├── .claude-plugin/
 │   └── marketplace.json                    # Manifiesto de marketplace/plugin para Claude Code
 ├── .github/
-│   └── copilot-instructions.md             # Instrucciones de Copilot para este repositorio
+│   ├── copilot-instructions.md             # Instrucciones de Copilot para este repositorio
+│   └── workflows/
+│       └── validate.yml                    # CI del repo (shellcheck, frontmatter, links y fixtures)
 ├── docs/
+│   ├── angular-eslint-proposal.md          # Propuesta opcional de reglas AST para Angular/TS
 │   └── skill-selection-and-validation.md   # Guía de selección de skills y niveles de validación
+├── evals/                                  # Prompts positivos/negativos de activación por skill
+├── tests/                                  # Fixtures good/bad y runner run-audit-tests.sh
 ├── templates/
 │   ├── copilot-instructions.md             # Plantilla de Copilot para proyectos Angular + NestJS
 │   └── feature-vertical-slice-template.md  # Plantilla reutilizable de feature por slices verticales
@@ -243,10 +244,7 @@ Cada carpeta de skill sigue el mismo patrón modular:
 
 ## Cómo Agregar Nuevas Skills
 
-1. Crea una carpeta en la raíz en `kebab-case` (ej. `mi-nueva-skill/`).
-2. Añade `SKILL.md` con frontmatter YAML (`name` y `description`), reglas claras y flujo paso a paso.
-3. Incluye `references/`, `examples/` y un script ejecutable en `scripts/` cuando aplique (`chmod +x`).
-4. Registra la skill en el catálogo y la tabla de scripts de este `README.md`.
+Consulta la guía canónica en [AGENTS.md](./AGENTS.md) para convenciones, estructura requerida y validaciones obligatorias antes de hacer commit.
 
 ---
 

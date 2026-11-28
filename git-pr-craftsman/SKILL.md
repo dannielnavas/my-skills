@@ -68,3 +68,7 @@ Keep Git history readable, bisect-friendly, and release-ready while making every
 
 - [examples/pull-request-template.md](./examples/pull-request-template.md) — Ready-to-use GitHub PR template
 - [scripts/audit-pr-readiness.sh](./scripts/audit-pr-readiness.sh) — Automated pre-PR diff and commit checker
+
+---
+
+Verified with: TODO (confirm local `git` version and repository hook/commitlint setup in target project) (2026-11-27)

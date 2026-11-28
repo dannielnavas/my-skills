@@ -64,3 +64,7 @@ Write simple, readable, extensible **TypeScript** across Angular and NestJS—ba
 
 - [examples/pricing-strategy-solid.ts](./examples/pricing-strategy-solid.ts) — Composable TypeScript pricing/discount logic (SRP, OCP, DIP, KISS)
 - [scripts/audit-clean-code.sh](./scripts/audit-clean-code.sh) — Automated static checker for common TypeScript maintainability smells
+
+---
+
+Verified with: TODO (no `package.json` in repo; confirm exact `typescript` and ESLint versions in target project) (2026-11-27)

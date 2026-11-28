@@ -64,3 +64,7 @@ Treat the HTTP API as a **first-class typed contract** between NestJS and Angula
 - [examples/problem-details.ts](./examples/problem-details.ts) — Shared RFC 9457 error type for NestJS & Angular
 - [examples/paginated-response.ts](./examples/paginated-response.ts) — Standard pagination query & response contract
 - [scripts/audit-api-contracts.sh](./scripts/audit-api-contracts.sh) — Automated audit for NestJS API contract hygiene
+
+---
+
+Verified with: TODO (no `package.json` in repo; confirm exact `@nestjs/swagger` and `openapi-typescript` versions in target project) (2026-11-27)

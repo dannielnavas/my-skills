@@ -72,3 +72,7 @@ Package **NestJS** and **Angular** applications into minimal, immutable, non-roo
 - [examples/nginx.spa.conf](./examples/nginx.spa.conf) — Hardened Nginx SPA config with cache & security headers
 - [examples/docker-compose.yml](./examples/docker-compose.yml) — Local full-stack development compose file with healthchecks
 - [scripts/audit-docker-infra.sh](./scripts/audit-docker-infra.sh) — Automated audit for Dockerfiles and compose files
+
+---
+
+Verified with: `node:22.14-alpine`, `nginxinc/nginx-unprivileged:1.27-alpine`, `postgres:17-alpine`, `redis:7.4-alpine` in examples (TODO: confirm runtime Docker Engine/Compose build) (2026-11-27)

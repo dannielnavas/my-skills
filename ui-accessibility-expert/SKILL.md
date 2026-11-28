@@ -64,3 +64,7 @@ Build inclusive **Angular** interfaces that work seamlessly with keyboards, scre
 
 - [examples/accessible-dialog.component.ts](./examples/accessible-dialog.component.ts) — Accessible Angular Signal dialog component with keyboard and ARIA support
 - [scripts/audit-a11y.sh](./scripts/audit-a11y.sh) — Automated static accessibility audit for Angular HTML templates and SCSS
+
+---
+
+Verified with: TODO (no `package.json` in repo; confirm exact `@angular/core` and `@angular/cdk` versions in target project) (2026-11-27)

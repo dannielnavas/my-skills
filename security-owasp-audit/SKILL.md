@@ -63,3 +63,7 @@ Embed defense-in-depth security controls across **NestJS** APIs and **Angular** 
 
 - [examples/nestjs-security-bootstrap.ts](./examples/nestjs-security-bootstrap.ts) — Hardened NestJS `main.ts` security configuration
 - [scripts/audit-security.sh](./scripts/audit-security.sh) — Automated static scanner for secrets and OWASP anti-patterns
+
+---
+
+Verified with: TODO (no `package.json` in repo; confirm exact `helmet`, `@nestjs/throttler`, and framework versions in target project) (2026-11-27)

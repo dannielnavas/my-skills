@@ -77,3 +77,7 @@ Never write production code from an ambiguous requirement. Use this skill to pro
 
 - [examples/feature-spec-orders.md](./examples/feature-spec-orders.md) — Complete full-stack spec for an Orders feature (NestJS + Angular)
 - [scripts/audit-spec.sh](./scripts/audit-spec.sh) — Automated completeness check for feature specs
+
+---
+
+Verified with: TODO (stack-agnostic template; confirm target project stack versions before implementation) (2026-11-27)

@@ -79,3 +79,7 @@ Use this skill to design, build, refactor, and audit production **NestJS** appli
 - [examples/orders.controller.ts](./examples/orders.controller.ts) — Thin REST controller with Swagger and guards
 - [examples/create-order.use-case.ts](./examples/create-order.use-case.ts) — Focused use case with repository abstraction and invariant checks
 - [scripts/audit-nestjs-rules.sh](./scripts/audit-nestjs-rules.sh) — Automated audit script for NestJS codebases
+
+---
+
+Verified with: TODO (no `package.json` in repo; confirm exact `@nestjs/core`, ORM, and `class-validator` versions in target project) (2026-11-27)

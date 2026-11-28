@@ -69,3 +69,7 @@ Build deterministic, secure, and fast **GitHub Actions** pipelines that enforce 
 - [examples/ci-fullstack.yml](./examples/ci-fullstack.yml) — Parallel PR workflow for Angular + NestJS + Vitest
 - [examples/e2e-playwright.yml](./examples/e2e-playwright.yml) — Playwright E2E workflow with trace uploads on failure
 - [scripts/audit-workflows.sh](./scripts/audit-workflows.sh) — Automated linter for `.github/workflows/*.yml`
+
+---
+
+Verified with: `actions/checkout@v4`, `actions/setup-node@v4`, `actions/upload-artifact@v4`, Node 22 in examples (TODO: confirm live GitHub Actions runner execution) (2026-11-27)

@@ -93,3 +93,7 @@ Follow these steps whenever creating or refactoring Angular code:
 - [examples/smart-component.ts](./examples/smart-component.ts) — Smart container component with `OnPush`, `inject()`, and `@if`/`@for`
 - [examples/dumb-component.ts](./examples/dumb-component.ts) — Pure presentational component with `input()`, `output()`, `model()`
 - [examples/dumb-component.scss](./examples/dumb-component.scss) — Strict BEM SCSS with `:host` and CSS design tokens
+
+---
+
+Verified with: TODO (no `package.json` in repo; confirm exact `@angular/core` version in target project) (2026-11-27)
