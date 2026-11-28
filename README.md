@@ -43,14 +43,14 @@ Requiere Node.js (`npx`). Instala todas las skills del repositorio o solo las qu
 
 ```bash
 # Instalar todas las skills del repositorio (interactivo)
-npx skills add dannielnavas/my-skill
+npx skills add dannielnavas/my-skills
 
 # Instalar una skill específica (ejemplo: angular-signals-expert o nestjs-clean-architecture)
-npx skills add dannielnavas/my-skill@angular-signals-expert
-npx skills add dannielnavas/my-skill@nestjs-clean-architecture
+npx skills add dannielnavas/my-skills@angular-signals-expert
+npx skills add dannielnavas/my-skills@nestjs-clean-architecture
 
 # Instalar de forma global (nivel usuario) sin confirmación interactiva
-npx skills add dannielnavas/my-skill -g -y
+npx skills add dannielnavas/my-skills -g -y
 ```
 
 Para actualizar las skills instaladas:
@@ -104,7 +104,7 @@ Usa el instalador incluido en [`scripts/install-opencode.sh`](./scripts/install-
 Clona el repositorio y copia las carpetas de las skills al directorio de tu agente:
 
 ```bash
-git clone https://github.com/dannielnavas/my-skill.git
+git clone https://github.com/dannielnavas/my-skills.git
 ```
 
 | Agente / Herramienta | Ruta global (usuario) | Ruta por proyecto |
@@ -120,11 +120,11 @@ Ejemplo copiando todas las skills a nivel global en GitHub Copilot o Antigravity
 ```bash
 # GitHub Copilot
 mkdir -p ~/.copilot/skills
-cp -r my-skill/*-*/ ~/.copilot/skills/
+cp -r my-skills/*-*/ ~/.copilot/skills/
 
 # Antigravity / Gemini
 mkdir -p ~/.gemini/config/skills
-cp -r my-skill/*-*/ ~/.gemini/config/skills/
+cp -r my-skills/*-*/ ~/.gemini/config/skills/
 ```
 
 ---
@@ -167,8 +167,10 @@ Cada skill incluye un script Bash ejecutable que retorna código `0` si todo pas
 ## Estructura del Repositorio
 
 ```text
-my-skill/
+my-skills/
 ├── README.md
+├── AGENTS.md                               # Guía estándar para agentes que contribuyen al repo
+├── LICENSE                                 # Licencia MIT
 ├── .github/
 │   └── copilot-instructions.md             # Instrucciones de Copilot para este repositorio
 ├── docs/
@@ -220,3 +222,9 @@ Cada carpeta de skill sigue el mismo patrón modular:
 2. Añade `SKILL.md` con frontmatter YAML (`name` y `description`), reglas claras y flujo paso a paso.
 3. Incluye `references/`, `examples/` y un script ejecutable en `scripts/` cuando aplique (`chmod +x`).
 4. Registra la skill en el catálogo y la tabla de scripts de este `README.md`.
+
+---
+
+## Licencia
+
+Distribuido bajo la licencia [MIT](./LICENSE). Copyright (c) 2026 Danniel Navas.
