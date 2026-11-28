@@ -27,6 +27,7 @@
         "./clean-code-solid-kiss",
         "./testing-vitest-e2e",
         "./security-owasp-audit",
+        "./pre-push-code-gate",
         "./git-pr-craftsman",
         "./github-actions-cicd",
         "./docker-infra-expert"

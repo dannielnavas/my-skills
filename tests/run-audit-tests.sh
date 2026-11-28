@@ -65,13 +65,52 @@ run_git_pr_test() {
     "$REPO_ROOT/git-pr-craftsman/scripts/audit-pr-readiness.sh" main
   ) >/dev/null 2>&1 && actual=0 || actual=$?
 
-  rm -rf "$tmp_repo"
+  rm -rf "${tmp_repo:?}"
 
   if [[ "$actual" -eq "$expected" ]]; then
     echo "[PASS] git-pr-craftsman ($mode) (exit $actual)"
     PASSED=$((PASSED + 1))
   else
     echo "[FAIL] git-pr-craftsman ($mode) (expected exit $expected, got $actual)"
+    FAILED=$((FAILED + 1))
+  fi
+}
+
+run_pre_push_gate_test() {
+  local mode="$1"
+  local expected="$2"
+  local tmp_repo
+  tmp_repo="$(mktemp -d)"
+  local actual=0
+  local report_actual=0
+
+  (
+    cd "$tmp_repo"
+    git init -q -b main
+    git config user.email "test@example.com"
+    git config user.name "Test Runner"
+    printf 'export const base = 1;\n' > base.ts
+    git add base.ts
+    git commit -q -m "chore: initial commit"
+    git checkout -q -b feat/test-pre-push
+    cp "$FIXTURES_DIR/pre-push-code-gate/$mode/feature.ts" ./feature.ts
+    git add feature.ts
+    git commit -q -m "feat(fixture): add feature"
+    "$REPO_ROOT/pre-push-code-gate/scripts/audit-pre-push.sh" --base main --report "$tmp_repo/PRE_PUSH_REVIEW.md"
+  ) >/dev/null 2>&1 && actual=0 || actual=$?
+
+  (
+    cd "$tmp_repo"
+    "$REPO_ROOT/pre-push-code-gate/scripts/audit-pre-push.sh" --check-report "$tmp_repo/PRE_PUSH_REVIEW.md"
+  ) >/dev/null 2>&1 && report_actual=0 || report_actual=$?
+
+  rm -rf "${tmp_repo:?}"
+
+  if [[ "$actual" -eq "$expected" && "$report_actual" -eq "$expected" ]]; then
+    echo "[PASS] pre-push-code-gate ($mode) (gate=$actual, report=$report_actual)"
+    PASSED=$((PASSED + 1))
+  else
+    echo "[FAIL] pre-push-code-gate ($mode) (expected $expected, got gate=$actual report=$report_actual)"
     FAILED=$((FAILED + 1))
   fi
 }
@@ -99,6 +138,9 @@ assert_exit "spec-driven-feature (bad)" 1 \
 
 run_git_pr_test "good" 0 "feat(fixture): add clean feature"
 run_git_pr_test "bad" 1 "wip bad commit"
+
+run_pre_push_gate_test "good" 0
+run_pre_push_gate_test "bad" 1
 
 echo "========================================="
 echo "Audit fixture tests: $PASSED passed, $FAILED failed."

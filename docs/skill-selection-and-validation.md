@@ -69,7 +69,13 @@ Ejecútala una vez que todos los slices de la rama están integrados:
    ```bash
    ./security-owasp-audit/scripts/audit-security.sh <ruta-repo>
    ```
-4. **Revisión del diff y preparación del PR**:
+4. **Gate pre-push y reporte de comentarios (`PRE_PUSH_REVIEW.md`)**:
+   ```bash
+   ./pre-push-code-gate/scripts/audit-pre-push.sh --base main --report PRE_PUSH_REVIEW.md
+   ./pre-push-code-gate/scripts/audit-pre-push.sh --check-report PRE_PUSH_REVIEW.md
+   ```
+   Si `PRE_PUSH_REVIEW.md` contiene mejoras pendientes o bloqueadores, **no se debe ejecutar `git push`** hasta corregirlas y regenerar el archivo con `Status: PASS`.
+5. **Revisión del diff y preparación del PR**:
    ```bash
    ./git-pr-craftsman/scripts/audit-pr-readiness.sh main
    ```

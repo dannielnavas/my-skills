@@ -11,13 +11,13 @@ flowchart LR
     A["1. Especificación<br/>spec-driven-feature"] --> B["2. Backend & API<br/>nestjs-clean-architecture<br/>api-contract-design"]
     B --> C["3. Frontend & UI<br/>angular-signals-expert<br/>ui-accessibility-expert"]
     C --> D["4. Testing & Seguridad<br/>testing-vitest-e2e<br/>security-owasp-audit"]
-    D --> E["5. Git & PRs<br/>git-pr-craftsman"]
+    D --> E["5. Pre-Push & PRs<br/>pre-push-code-gate<br/>git-pr-craftsman"]
     E --> F["6. CI/CD & Infra<br/>github-actions-cicd<br/>docker-infra-expert"]
 ```
 
 ---
 
-## Catálogo de Skills (12)
+## Catálogo de Skills (13)
 
 | Fase | Skill | Descripción | Guía |
 | :--- | :--- | :--- | :--- |
@@ -30,6 +30,7 @@ flowchart LR
 | **3. Diseño & Refactor** | `clean-code-solid-kiss` | Principios SOLID, KISS, YAGNI, DRY (regla de tres), composición sobre herencia y baja complejidad aplicados a TypeScript (Angular y NestJS). | [SKILL.md](./clean-code-solid-kiss/SKILL.md) |
 | **4. Testing** | `testing-vitest-e2e` | Pruebas deterministas y anti-flaky: Vitest para unit/integración (Angular + NestJS) y Playwright/Cypress para E2E con selectores accesibles. | [SKILL.md](./testing-vitest-e2e/SKILL.md) |
 | **4. Seguridad** | `security-owasp-audit` | Hardening OWASP Top 10 completo (A01–A10) para Angular y NestJS: RBAC/multi-tenant, Helmet, CORS, cookies HttpOnly, integridad, SSRF y secretos. | [SKILL.md](./security-owasp-audit/SKILL.md) |
+| **5. Pre-Push Gate** | `pre-push-code-gate` | Valida el código antes de `git push`, genera un archivo de comentarios (`PRE_PUSH_REVIEW.md`) y bloquea el push si quedan mejoras pendientes. | [SKILL.md](./pre-push-code-gate/SKILL.md) |
 | **5. Git & PRs** | `git-pr-craftsman` | Conventional Commits, ramas limpias, PRs pequeños enfocados en vertical slices, auto-revisión y code review basado en riesgos. | [SKILL.md](./git-pr-craftsman/SKILL.md) |
 | **6. CI/CD** | `github-actions-cicd` | Pipelines en GitHub Actions seguros y rápidos: permisos mínimos, concurrencia, timeouts, caché, Vitest en paralelo y reportes Playwright/Cypress. | [SKILL.md](./github-actions-cicd/SKILL.md) |
 | **6. Infraestructura** | `docker-infra-expert` | Dockerfiles multi-stage non-root para NestJS y Angular (Nginx SPA hardened), `docker-compose` reproducible, healthchecks y configuración 12-Factor. | [SKILL.md](./docker-infra-expert/SKILL.md) |
@@ -178,6 +179,7 @@ Cada skill incluye un script Bash ejecutable que retorna código `0` si todo pas
 | `clean-code-solid-kiss` | `./clean-code-solid-kiss/scripts/audit-clean-code.sh <src>` | `any` explícitos, `@ts-ignore`/`@ts-nocheck`, `catch {}` vacíos, imports profundos (`../../../../`) |
 | `testing-vitest-e2e` | `./testing-vitest-e2e/scripts/audit-test-quality.sh <tests>` | `.only`, `waitForTimeout`, `cy.wait(<ms>)`, XPath, `.skip` |
 | `security-owasp-audit` | `./security-owasp-audit/scripts/audit-security.sh <repo>` | Secretos hardcodeados, `bypassSecurityTrust*`, `eval`, SQL inseguro, CORS `*` |
+| `pre-push-code-gate` | `./pre-push-code-gate/scripts/audit-pre-push.sh --base main` | Conflictos, secretos, `console.log`/`debugger`, `.only`, `@ts-ignore`, `catch {}`, genera `PRE_PUSH_REVIEW.md` y bloquea el push si hay pendientes |
 | `git-pr-craftsman` | `./git-pr-craftsman/scripts/audit-pr-readiness.sh main` | Árbol limpio, debug leftovers, tamaño del diff y Conventional Commits |
 | `github-actions-cicd` | `./github-actions-cicd/scripts/audit-workflows.sh .github/workflows` | `permissions:`, `timeout-minutes:`, `npm ci`, `npm audit` y prevención de script injection |
 | `docker-infra-expert` | `./docker-infra-expert/scripts/audit-docker-infra.sh <repo>` | Tags `:latest`, usuario `USER` non-root, `HEALTHCHECK`, `.env` en imágenes |
@@ -218,6 +220,7 @@ my-skills/
 ├── clean-code-solid-kiss/        # Transversal: SOLID, KISS, YAGNI y DRY en TypeScript
 ├── testing-vitest-e2e/           # Fase 4: Vitest + Playwright / Cypress
 ├── security-owasp-audit/         # Fase 4: Seguridad OWASP Top 10
+├── pre-push-code-gate/                     # Fase 5: Gate pre-push con PRE_PUSH_REVIEW.md bloqueante
 ├── git-pr-craftsman/             # Fase 5: Conventional Commits y PRs
 ├── github-actions-cicd/          # Fase 6: Pipelines GitHub Actions
 └── docker-infra-expert/          # Fase 6: Docker multi-stage e infraestructura
