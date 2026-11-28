@@ -1,6 +1,11 @@
 #!/usr/bin/env bash
 # Audit current branch readiness before opening a Pull Request.
 # Usage: ./scripts/audit-pr-readiness.sh [base-branch]
+#
+# Known limitations:
+# - Inspects git status, added diff lines (ignoring +// comment lines), and
+#   commit headers against the local base branch.
+# - Does not replace build, test suites, or human code review of logic and risk.
 
 set -euo pipefail
 
@@ -28,8 +33,8 @@ fi
 if git rev-parse --verify "$BASE_BRANCH" >/dev/null 2>&1; then
   diff_content=$(git diff "$BASE_BRANCH"...HEAD -- ':(exclude)*lock*' ':(exclude)*.lock' 2>/dev/null || true)
 
-  # Check debug artifacts in added lines
-  debug_hits=$(echo "$diff_content" | grep -E '^\+.*(console\.log\(|debugger;|test\.only\(|it\.only\(|describe\.only\()' || true)
+  # Check debug artifacts in added code lines (ignore added single-line comments)
+  debug_hits=$(printf '%s\n' "$diff_content" | grep -E '^\+' | grep -Ev '^\+\+\+|^\+[[:space:]]*(//|/\*|\*|#)' | grep -E '(console\.log\(|debugger;|test\.only\(|it\.only\(|describe\.only\()' || true)
   if [[ -n "$debug_hits" ]]; then
     echo ""
     echo "[FAIL] Debug or focused test artifacts found in added lines:"

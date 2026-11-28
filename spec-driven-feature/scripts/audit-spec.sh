@@ -1,6 +1,10 @@
 #!/usr/bin/env bash
 # Validate that a feature specification markdown file contains all required sections.
 # Usage: ./scripts/audit-spec.sh <path-to-spec.md>
+#
+# Known limitations:
+# - Checks presence of markdown headings and Given/When/Then keywords only.
+# - Cannot evaluate technical accuracy, completeness of edge cases, or business alignment.
 
 set -euo pipefail
 
