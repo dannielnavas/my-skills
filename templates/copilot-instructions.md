@@ -17,6 +17,7 @@ Follow these workspace-wide engineering standards on every task. When working on
 - `/nestjs-clean-architecture`
 - `/api-contract-design`
 - `/angular-signals-expert`
+- `/angular-performance-expert`
 - `/ui-accessibility-expert`
 - `/clean-code-solid-kiss`
 - `/testing-vitest-e2e`

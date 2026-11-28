@@ -80,6 +80,7 @@ echo "Running audit script fixture suite"
 echo "========================================="
 
 run_dir_skill_test "angular-signals-expert" "audit-angular-rules.sh"
+run_dir_skill_test "angular-performance-expert" "audit-angular-performance.sh"
 run_dir_skill_test "nestjs-clean-architecture" "audit-nestjs-rules.sh"
 run_dir_skill_test "api-contract-design" "audit-api-contracts.sh"
 run_dir_skill_test "clean-code-solid-kiss" "audit-clean-code.sh"

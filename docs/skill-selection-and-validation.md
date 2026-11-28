@@ -13,7 +13,8 @@ Usa esta matriz para elegir el conjunto mínimo de skills según el tipo de tare
 | **Feature full stack** | `spec-driven-feature` → `nestjs-clean-architecture`, `angular-signals-expert`, `testing-vitest-e2e` | `api-contract-design` (si crea/altera contratos públicos), `ui-accessibility-expert` (si añade formularios/modales), `git-pr-craftsman` (al cerrar PR) | `docker-infra-expert`, `github-actions-cicd` (salvo que cambie infra/CI) |
 | **Cambio de contrato API** | `api-contract-design`, `nestjs-clean-architecture` | `testing-vitest-e2e` (tests de contrato/integración), `angular-signals-expert` (si se actualiza el consumidor Angular en el mismo PR) | `docker-infra-expert`, `github-actions-cicd`, `ui-accessibility-expert` |
 | **Bug solo de UI** | `angular-signals-expert` | `ui-accessibility-expert` (si afecta foco, teclado, contraste o ARIA), `testing-vitest-e2e` (test de regresión del bug) | `spec-driven-feature`, `nestjs-clean-architecture`, `api-contract-design`, `docker-infra-expert`, `github-actions-cicd`, `security-owasp-audit` |
-| **Refactor Angular** | `angular-signals-expert`, `clean-code-solid-kiss`, `testing-vitest-e2e` | `ui-accessibility-expert` (si se reescriben plantillas interactivas), `git-pr-craftsman` (para mantener PRs revisables) | `nestjs-clean-architecture`, `api-contract-design`, `docker-infra-expert`, `github-actions-cicd`, `spec-driven-feature` |
+| **Refactor Angular** | `angular-signals-expert`, `clean-code-solid-kiss`, `testing-vitest-e2e` | `angular-performance-expert` (si el objetivo es bundle/CWV/SSR), `ui-accessibility-expert` (si se reescriben plantillas interactivas), `git-pr-craftsman` (para mantener PRs revisables) | `nestjs-clean-architecture`, `api-contract-design`, `docker-infra-expert`, `github-actions-cicd`, `spec-driven-feature` |
+| **Optimización de rendimiento Angular** | `angular-performance-expert`, `testing-vitest-e2e` | `angular-signals-expert` (si implica migrar a `OnPush`/`computed()`), `git-pr-craftsman` | `nestjs-clean-architecture`, `api-contract-design`, `docker-infra-expert`, `github-actions-cicd`, `spec-driven-feature` |
 | **Cambio de autenticación o permisos** | `security-owasp-audit`, `nestjs-clean-architecture`, `testing-vitest-e2e` | `angular-signals-expert` (si cambian guards/estado de sesión en cliente), `api-contract-design` (si cambian códigos `401`/`403` o headers) | `docker-infra-expert`, `github-actions-cicd`, `ui-accessibility-expert` |
 | **Ajuste de CI/CD o Docker** | `github-actions-cicd` y/o `docker-infra-expert` | `security-owasp-audit` (si involucra secretos, OIDC o hardening de imagen), `git-pr-craftsman` | `angular-signals-expert`, `nestjs-clean-architecture`, `api-contract-design`, `ui-accessibility-expert`, `spec-driven-feature` |
 
@@ -50,6 +51,7 @@ Ejecútala al terminar cada slice vertical o cambio acotado (objetivo: feedback 
    - Backend NestJS: `./nestjs-clean-architecture/scripts/audit-nestjs-rules.sh <ruta-src-backend>`
    - Contratos API: `./api-contract-design/scripts/audit-api-contracts.sh <ruta-src-backend>`
    - Frontend Angular: `./angular-signals-expert/scripts/audit-angular-rules.sh <ruta-src-frontend>`
+   - Performance Angular: `./angular-performance-expert/scripts/audit-angular-performance.sh <ruta-src-frontend>`
    - Accesibilidad: `./ui-accessibility-expert/scripts/audit-a11y.sh <ruta-src-frontend>`
    - Clean Code (SOLID/KISS): `./clean-code-solid-kiss/scripts/audit-clean-code.sh <ruta-src>`
    - Calidad de tests: `./testing-vitest-e2e/scripts/audit-test-quality.sh <ruta-tests>`

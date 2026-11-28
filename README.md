@@ -17,7 +17,7 @@ flowchart LR
 
 ---
 
-## Catálogo de Skills (11)
+## Catálogo de Skills (12)
 
 | Fase | Skill | Descripción | Guía |
 | :--- | :--- | :--- | :--- |
@@ -25,6 +25,7 @@ flowchart LR
 | **2. Backend** | `nestjs-clean-architecture` | Arquitectura modular en NestJS: controladores delgados, casos de uso, DTOs estrictos, errores RFC 9457, config tipada y transacciones/migraciones seguras. | [SKILL.md](./nestjs-clean-architecture/SKILL.md) |
 | **2. Contratos API** | `api-contract-design` | Diseño REST/OpenAPI consistente entre NestJS y Angular: versionado, paginación estándar, idempotencia, unidades menores de moneda y generación de tipos. | [SKILL.md](./api-contract-design/SKILL.md) |
 | **3. Frontend** | `angular-signals-expert` | Angular 19/20+ con enfoque Signals-first, RxJS mínimo, Signal Stores nativos, Standalone + Zoneless y BEM SCSS estricto. | [SKILL.md](./angular-signals-expert/SKILL.md) |
+| **3. Performance Angular** | `angular-performance-expert` | Optimización de rendimiento y Core Web Vitals (LCP, INP, CLS) en Angular: budgets, `@defer`, lazy routes, SSR/hidratación y `NgOptimizedImage`. | [SKILL.md](./angular-performance-expert/SKILL.md) |
 | **3. Accesibilidad** | `ui-accessibility-expert` | Accesibilidad WCAG 2.1 AA en Angular: HTML semántico, navegación por teclado, foco visible, ARIA y live regions para estados asíncronos. | [SKILL.md](./ui-accessibility-expert/SKILL.md) |
 | **3. Diseño & Refactor** | `clean-code-solid-kiss` | Principios SOLID, KISS, YAGNI, DRY (regla de tres), composición sobre herencia y baja complejidad aplicados a TypeScript (Angular y NestJS). | [SKILL.md](./clean-code-solid-kiss/SKILL.md) |
 | **4. Testing** | `testing-vitest-e2e` | Pruebas deterministas y anti-flaky: Vitest para unit/integración (Angular + NestJS) y Playwright/Cypress para E2E con selectores accesibles. | [SKILL.md](./testing-vitest-e2e/SKILL.md) |
@@ -172,6 +173,7 @@ Cada skill incluye un script Bash ejecutable que retorna código `0` si todo pas
 | `nestjs-clean-architecture` | `./nestjs-clean-architecture/scripts/audit-nestjs-rules.sh <src>` | `process.env`, `@Body(): any`, ORM en controllers, `forwardRef`, `ValidationPipe` |
 | `api-contract-design` | `./api-contract-design/scripts/audit-api-contracts.sh <src>` | `@ApiTags`, rutas en kebab-case minúsculas y errores HTTP reales |
 | `angular-signals-expert` | `./angular-signals-expert/scripts/audit-angular-rules.sh <src>` | Decoradores/directivas legacy, `BehaviorSubject`, `.subscribe()`, `OnPush`, BEM |
+| `angular-performance-expert` | `./angular-performance-expert/scripts/audit-angular-performance.sh <src>` | Imports de `lodash`/`moment`, `<img src>` sin `ngSrc`, `.filter`/`.sort` en templates, rutas eager |
 | `ui-accessibility-expert` | `./ui-accessibility-expert/scripts/audit-a11y.sh <src>` | `<div (click)>`, `<img>` sin `alt`, `tabindex` positivo, `outline: none` |
 | `clean-code-solid-kiss` | `./clean-code-solid-kiss/scripts/audit-clean-code.sh <src>` | `any` explícitos, `@ts-ignore`/`@ts-nocheck`, `catch {}` vacíos, imports profundos (`../../../../`) |
 | `testing-vitest-e2e` | `./testing-vitest-e2e/scripts/audit-test-quality.sh <tests>` | `.only`, `waitForTimeout`, `cy.wait(<ms>)`, XPath, `.skip` |
@@ -210,8 +212,9 @@ my-skills/
 ├── spec-driven-feature/                    # Fase 1: Especificación y vertical slices
 ├── nestjs-clean-architecture/    # Fase 2: Backend NestJS modular
 ├── api-contract-design/          # Fase 2: Contratos REST + OpenAPI
-├── angular-signals-expert/       # Fase 3: Frontend Angular Signals + BEM
-├── ui-accessibility-expert/      # Fase 3: Accesibilidad WCAG 2.1 AA
+├── angular-signals-expert/                 # Fase 3: Frontend Angular Signals + BEM
+├── angular-performance-expert/             # Fase 3: Performance Angular, @defer, SSR y CWV
+├── ui-accessibility-expert/                # Fase 3: Accesibilidad WCAG 2.1 AA
 ├── clean-code-solid-kiss/        # Transversal: SOLID, KISS, YAGNI y DRY en TypeScript
 ├── testing-vitest-e2e/           # Fase 4: Vitest + Playwright / Cypress
 ├── security-owasp-audit/         # Fase 4: Seguridad OWASP Top 10
