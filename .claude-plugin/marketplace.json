@@ -1,0 +1,35 @@
+{
+  "name": "my-skills",
+  "owner": {
+    "name": "Danniel Navas"
+  },
+  "metadata": {
+    "description": "Full-stack Agent Skills collection for Angular (Signals), NestJS, Vitest, Playwright/Cypress, GitHub Actions, Docker, OWASP security, accessibility, and Clean Code.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "my-skills",
+      "description": "Full-stack development workflow skills for Angular (Signals), NestJS, Vitest, Playwright/Cypress, GitHub Actions, Docker, OWASP security, accessibility, and Clean Code.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Danniel Navas"
+      },
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./spec-driven-feature",
+        "./nestjs-clean-architecture",
+        "./api-contract-design",
+        "./angular-signals-expert",
+        "./ui-accessibility-expert",
+        "./clean-code-solid-kiss",
+        "./testing-vitest-e2e",
+        "./security-owasp-audit",
+        "./git-pr-craftsman",
+        "./github-actions-cicd",
+        "./docker-infra-expert"
+      ]
+    }
+  ]
+}

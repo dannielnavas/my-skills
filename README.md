@@ -99,7 +99,29 @@ Usa el instalador incluido en [`scripts/install-opencode.sh`](./scripts/install-
 ./scripts/install-opencode.sh --project /ruta/a/tu-proyecto
 ```
 
-### Opción 4: Instalación manual
+### Opción 4: Instalación para Claude Code (Marketplace o Script)
+
+Puedes instalar la colección directamente desde Claude Code mediante el manifiesto [`.claude-plugin/marketplace.json`](./.claude-plugin/marketplace.json):
+
+```text
+/plugin marketplace add dannielnavas/my-skills
+/plugin install my-skills@my-skills
+```
+
+O usar el script [`scripts/install-claude.sh`](./scripts/install-claude.sh) si prefieres instalar todas o solo algunas skills:
+
+```bash
+# Instalar todas las skills globalmente para Claude Code (~/.claude/skills/)
+./scripts/install-claude.sh --global
+
+# Instalar solo skills específicas
+./scripts/install-claude.sh --global angular-signals-expert nestjs-clean-architecture
+
+# Instalar en un proyecto específico (.claude/skills/)
+./scripts/install-claude.sh --project /ruta/a/tu-proyecto
+```
+
+### Opción 5: Instalación manual
 
 Clona el repositorio y copia las carpetas de las skills al directorio de tu agente:
 
@@ -171,6 +193,8 @@ my-skills/
 ├── README.md
 ├── AGENTS.md                               # Guía estándar para agentes que contribuyen al repo
 ├── LICENSE                                 # Licencia MIT
+├── .claude-plugin/
+│   └── marketplace.json                    # Manifiesto de marketplace/plugin para Claude Code
 ├── .github/
 │   └── copilot-instructions.md             # Instrucciones de Copilot para este repositorio
 ├── docs/
@@ -179,6 +203,7 @@ my-skills/
 │   ├── copilot-instructions.md             # Plantilla de Copilot para proyectos Angular + NestJS
 │   └── feature-vertical-slice-template.md  # Plantilla reutilizable de feature por slices verticales
 ├── scripts/
+│   ├── install-claude.sh                   # Instalador de skills para Claude Code (global o proyecto)
 │   ├── install-copilot.sh                  # Instalador de skills para GitHub Copilot (global o proyecto)
 │   └── install-opencode.sh                 # Instalador de skills para OpenCode (global o proyecto)
 ├── spec-driven-feature/                    # Fase 1: Especificación y vertical slices
