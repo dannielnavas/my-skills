@@ -1,5 +1,9 @@
 # My Skills — Full-Stack Agent Skills Collection
 
+[![Validate Skills Repository](https://github.com/dannielnavas/my-skills/actions/workflows/validate.yml/badge.svg)](https://github.com/dannielnavas/my-skills/actions/workflows/validate.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+[![Agent Skills](https://img.shields.io/badge/Agent%20Skills-13-brightgreen.svg)](#catálogo-de-skills-13)
+
 Colección de **Agent Skills** diseñadas para cubrir un flujo completo de desarrollo full-stack con **Angular (Signals)**, **NestJS**, **Vitest**, **Playwright / Cypress**, **GitHub Actions** y **Docker / Infraestructura**. Compatibles con **GitHub Copilot** (VS Code Agent Mode, Copilot CLI y GitHub.com), **OpenCode**, Antigravity, Claude Code, Cursor, Codex y cualquier agente que soporte el estándar abierto de Agent Skills.
 
 ---
@@ -192,11 +196,15 @@ Cada skill incluye un script Bash ejecutable que retorna código `0` si todo pas
 my-skills/
 ├── README.md
 ├── AGENTS.md                               # Guía estándar para agentes que contribuyen al repo
+├── CONTRIBUTING.md                         # Guía de contribución para colaboradores
 ├── LICENSE                                 # Licencia MIT
+├── .gitignore                              # Exclusiones locales (incluye PRE_PUSH_REVIEW.md)
 ├── .claude-plugin/
 │   └── marketplace.json                    # Manifiesto de marketplace/plugin para Claude Code
 ├── .github/
 │   ├── copilot-instructions.md             # Instrucciones de Copilot para este repositorio
+│   ├── PULL_REQUEST_TEMPLATE.md            # Plantilla de PR con checklist de validación
+│   ├── ISSUE_TEMPLATE/                     # Plantillas de issues (nueva skill / bug)
 │   └── workflows/
 │       └── validate.yml                    # CI del repo (shellcheck, frontmatter, links y fixtures)
 ├── docs/
@@ -250,7 +258,7 @@ Cada carpeta de skill sigue el mismo patrón modular:
 
 ## Cómo Agregar Nuevas Skills
 
-Consulta la guía canónica en [AGENTS.md](./AGENTS.md) para convenciones, estructura requerida y validaciones obligatorias antes de hacer commit.
+Consulta la guía de contribución en [CONTRIBUTING.md](./CONTRIBUTING.md) y la guía canónica para agentes en [AGENTS.md](./AGENTS.md) para convenciones, estructura requerida y validaciones obligatorias antes de hacer commit.
 
 ---
 

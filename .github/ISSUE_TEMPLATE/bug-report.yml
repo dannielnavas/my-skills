@@ -1,0 +1,31 @@
+name: Reportar error en skill o script
+description: Reporta un falso positivo, falso negativo, enlace roto o fallo en un script de auditoría.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: input
+    id: skill
+    attributes:
+      label: Skill o script afectado
+      placeholder: "ej. pre-push-code-gate/scripts/audit-pre-push.sh"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Descripción del error
+      description: Explica qué ocurrió y qué esperabas que ocurriera.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Pasos para reproducir / comando ejecutado
+      render: bash
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Entorno
+      placeholder: "ej. macOS 15, bash 3.2 / Ubuntu 24.04, bash 5.2"

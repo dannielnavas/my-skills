@@ -1,0 +1,24 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Pre-push review reports (must never be committed)
+PRE_PUSH_REVIEW.md
+
+# Logs & temporary files
+*.log
+tmp/
+.tmp/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Node / dependencies (if used locally for testing)
+node_modules/

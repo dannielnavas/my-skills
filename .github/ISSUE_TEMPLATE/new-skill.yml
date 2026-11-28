@@ -1,0 +1,31 @@
+name: Proponer nueva skill
+description: Solicita o diseña una nueva Agent Skill para el catálogo de my-skills.
+title: "[Skill]: "
+labels: ["enhancement"]
+body:
+  - type: input
+    id: skill-name
+    attributes:
+      label: Nombre propuesto (kebab-case)
+      placeholder: "ej. postgres-query-tuning"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problema que resuelve
+      description: ¿En qué parte del flujo de desarrollo aplica esta skill y qué errores evita?
+    validations:
+      required: true
+  - type: textarea
+    id: rules
+    attributes:
+      label: Reglas clave y auditoría automatizada
+      description: Menciona las reglas no negociables y qué validaciones podría ejecutar el script `scripts/audit-*.sh`.
+    validations:
+      required: true
+  - type: textarea
+    id: exclusions
+    attributes:
+      label: Exclusiones ("Do NOT use for ...")
+      description: ¿Qué tareas NO deberían activar esta skill para evitar solapamiento con skills existentes?
