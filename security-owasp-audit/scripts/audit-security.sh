@@ -53,7 +53,7 @@ eval_usage=$({ grep -rnE '\b(eval[[:space:]]*\(|new Function[[:space:]]*\()' "$T
 report_matches "No eval() or new Function() execution" "$eval_usage"
 
 # 4. Unsafe raw SQL execution
-raw_sql=$({ grep -rnE '\$(query|execute)RawUnsafe[[:space:]]*\(' "$TARGET_DIR" --include='*.ts' --exclude-dir=node_modules --exclude-dir=dist 2>/dev/null || true; } | strip_comments)
+raw_sql=$({ grep -rnE '[$](query|execute)RawUnsafe[[:space:]]*\(' "$TARGET_DIR" --include='*.ts' --exclude-dir=node_modules --exclude-dir=dist 2>/dev/null || true; } | strip_comments)
 report_matches "No unsafe raw SQL calls (\$queryRawUnsafe / \$executeRawUnsafe)" "$raw_sql"
 
 # 5. Wildcard CORS with credentials

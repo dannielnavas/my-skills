@@ -101,7 +101,7 @@ for skill in "${SKILLS_TO_INSTALL[@]}"; do
     exit 1
   fi
 
-  rm -rf "$DEST_DIR/$skill"
+  rm -rf "${DEST_DIR:?}/${skill:?}"
   cp -R "$src" "$DEST_DIR/$skill"
   chmod +x "$DEST_DIR/$skill"/scripts/*.sh 2>/dev/null || true
   echo "[INSTALLED] $skill -> $DEST_DIR/$skill"
